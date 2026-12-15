@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c4dff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Rekayasa Perangkat Lunak — Interactive Exhibition Showcase</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/logos/logo-rpl.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -25,10 +31,10 @@
       <span class="brand-name">REKAYASA PERANGKAT LUNAK</span>
     </div>
     <div class="hud-meta">
-      <div class="hud-pill status-pill">
+      <button class="hud-pill status-pill" id="btnExhibitionMode" type="button" title="Fullscreen / Install PWA (Khusus Panitia)">
         <span class="live-dot"></span>
         <span>EXHIBITION DISPLAY</span>
-      </div>
+      </button>
       <button class="hud-pill control-btn" id="btnLoopSlide" type="button" title="Loop halaman ini saja (Animasi tetap berputar)">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="17 1 21 5 17 9"></polyline>
@@ -997,7 +1003,7 @@
         <div class="outro-card glass-card">
           <div class="quote-mark" aria-hidden="true">“</div>
           <blockquote class="outro-quote">
-            Teknologi terbaik lahir dari ide sederhana yang dirancang dengan empati dan dieksekusi dengan presisi.
+            Teknologi terbaik lahir dari ide sederhana yang dirancang dengan empati dan presisi.
           </blockquote>
 
           <div class="outro-divider"></div>

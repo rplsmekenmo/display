@@ -11,6 +11,7 @@
   const navFills = navPills.map((pill) => pill.querySelector('.nav-fill'));
   const btnPause = document.getElementById('btnPause');
   const btnLoopSlide = document.getElementById('btnLoopSlide');
+  const btnExhibitionMode = document.getElementById('btnExhibitionMode');
   const iconPause = document.getElementById('iconPause');
   const iconPlay = document.getElementById('iconPlay');
   const pauseLabel = document.getElementById('pauseLabel');
@@ -875,6 +876,50 @@
     }
 
     requestAnimationFrame(tick);
+  }
+
+  // --- HIDDEN COMMITTEE PWA INSTALL & FULLSCREEN TRIGGER ("EXHIBITION DISPLAY") ---
+  let deferredInstallPrompt = null;
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!fsEl) {
+      const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+      if (req) {
+        Promise.resolve(req.call(docEl)).catch(() => {});
+      }
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        Promise.resolve(exit.call(document)).catch(() => {});
+      }
+    }
+  }
+
+  if (btnExhibitionMode) {
+    btnExhibitionMode.addEventListener('click', async () => {
+      // If browser offers PWA install prompt and not yet standalone, trigger install first
+      const isStandalone = window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: standalone)').matches;
+      if (deferredInstallPrompt && !isStandalone) {
+        deferredInstallPrompt.prompt();
+        try {
+          await deferredInstallPrompt.userChoice;
+        } catch (_) {}
+        deferredInstallPrompt = null;
+        return;
+      }
+      toggleFullscreen();
+    });
   }
 
   // Initialize cleanly (Daytime, all lamps OFF)

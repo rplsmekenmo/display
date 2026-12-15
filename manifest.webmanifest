@@ -1,0 +1,19 @@
+{
+  "name": "RPL SMKN Mojoagung — Exhibition Showcase",
+  "short_name": "RPL Showcase",
+  "description": "Display interaktif pameran gelar karya Rekayasa Perangkat Lunak SMKN Mojoagung (SmartNest & SakuKu).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#fbfcff",
+  "theme_color": "#7c4dff",
+  "icons": [
+    {
+      "src": "assets/logos/logo-rpl.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1849,6 +1849,7 @@ button {
   letter-spacing: -0.025em;
   color: var(--ink-primary);
   margin-bottom: 1.7rem;
+  text-wrap: balance;
 }
 
 .outro-cta {
