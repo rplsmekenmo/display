@@ -21,7 +21,7 @@
   <!-- Minimal Persistent Top HUD -->
   <header class="top-hud">
     <div class="hud-brand">
-      <span class="brand-dot"></span>
+      <img class="hud-logo-img" src="assets/logos/logo-rpl.png" alt="Logo RPL SMKN Mojoagung" />
       <span class="brand-name">REKAYASA PERANGKAT LUNAK</span>
     </div>
     <div class="hud-meta">
@@ -29,18 +29,36 @@
         <span class="live-dot"></span>
         <span>EXHIBITION DISPLAY</span>
       </div>
-      <button class="hud-pill control-btn" id="btnPause" type="button" title="Jeda / Lanjutkan (Spasi)">
-        <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <button class="hud-pill control-btn" id="btnLoopSlide" type="button" title="Loop halaman ini saja (Animasi tetap berputar)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+        <span id="loopLabel">Loop</span>
+      </button>
+      <button class="hud-pill control-btn" id="btnPause" type="button" title="Jeda / Lanjutkan (Spasi · 2× Tap layar untuk ganti mode)">
+        <svg id="iconPause" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
           <line x1="8" y1="5" x2="8" y2="19"></line>
           <line x1="16" y1="5" x2="16" y2="19"></line>
         </svg>
-        <svg id="iconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+        <svg id="iconPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
           <polygon points="7,4 20,12 7,20"></polygon>
         </svg>
         <span id="pauseLabel">Auto</span>
       </button>
     </div>
   </header>
+
+  <!-- Subtle Touch Feedback Toast & Edge Tap Hints -->
+  <div class="gesture-toast" id="gestureToast" aria-live="polite"></div>
+  <div class="edge-flash edge-flash-left" id="edgeFlashLeft" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </div>
+  <div class="edge-flash edge-flash-right" id="edgeFlashRight" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </div>
 
   <!-- Main Stage Container -->
   <main class="stage" id="stage">
@@ -50,9 +68,16 @@
     ======================================================= -->
     <section class="scene scene-identity is-active" data-scene="0" data-duration="8000">
       <div class="identity-wrap">
-        <div class="glass-badge anim-up" style="--d: 0.05s">
+        <!-- Option A: Symmetrical Dual-Logo Lockup Above Badge -->
+        <div class="hero-logos anim-up" style="--d: 0.02s">
+          <img class="hero-logo-img" src="assets/logos/logo-sekolah.png" alt="Logo SMK Negeri Mojoagung" />
+          <span class="logo-lockup-sep" aria-hidden="true"></span>
+          <img class="hero-logo-img" src="assets/logos/logo-rpl.png" alt="Logo Jurusan Rekayasa Perangkat Lunak" />
+        </div>
+
+        <div class="glass-badge anim-up" style="--d: 0.08s">
           <span class="badge-spark"></span>
-          <span>PROGRAM KEAHLIAN · STAND PAMERAN KARYA</span>
+          <span>STAND PAMERAN GELAR KARYA</span>
         </div>
 
         <h1 class="identity-title anim-up" style="--d: 0.16s">
@@ -104,7 +129,7 @@
     <!-- ======================================================
          SCENE 2: SMARTNEST — SEMI-3D ISOMETRIC CUTAWAY IOT
     ======================================================= -->
-    <section class="scene scene-smartnest" data-scene="1" data-duration="18000">
+    <section class="scene scene-smartnest" data-scene="1" data-duration="24000">
       <div class="smartnest-layout">
 
         <!-- Left Visual Stage: Semi-3D Cutaway Isometric House -->
@@ -319,7 +344,9 @@
                 </defs>
 
                 <!-- ========== 3D ARCHITECTURAL LAWN BASE / PLINTH ========== -->
-                <g class="lawn-base" filter="url(#softShadow)">
+                <g class="lawn-base">
+                  <!-- Lightweight Ground Contact Shadow (Zero SVG Blur Overhead) -->
+                  <ellipse cx="460" cy="548" rx="430" ry="18" fill="#312e81" opacity="0.11" />
                   <!-- Top Grass Surface (3D Isometric Trapezoid) -->
                   <polygon points="88,464 832,464 888,526 32,526" fill="url(#grassTop)" />
                   <!-- Subtle Grass Texture Stripes -->
@@ -821,9 +848,9 @@
     </section>
 
     <!-- ======================================================
-         SCENE 3: SAKUKU — CROSS-PLATFORM MOCKUP CHOREOGRAPHY
+         SCENE 3: SAKUKU — CROSS-PLATFORM REAL-USAGE SHOWCASE
     ======================================================= -->
-    <section class="scene scene-sakuku" data-scene="2" data-duration="15500">
+    <section class="scene scene-sakuku" data-scene="2" data-duration="28000">
       <div class="sakuku-layout">
 
         <!-- Left Info Column -->
@@ -839,7 +866,7 @@
             Aplikasi pengelola keuangan pribadi lintas platform dengan antarmuka modern yang intuitif—tersinkron mulus antara <strong>Web Desktop</strong> dan <strong>Ponsel</strong>.
           </p>
 
-          <!-- Feature Beats Synced with Active Screen Transitions -->
+          <!-- 4 Feature Beats Synced with Real Sidebar/Bottom-Bar Click Flow -->
           <div class="feature-steps" id="sakukuSteps">
             <button class="feature-step glass-card is-active" type="button" data-sakuku-beat="0">
               <div class="step-idx">01</div>
@@ -853,52 +880,70 @@
               <div class="step-idx">02</div>
               <div class="step-text">
                 <strong>Catat &amp; Kelola Transaksi</strong>
-                <span>Input pengeluaran cepat di ponsel dan pencarian filter lengkap di desktop.</span>
+                <span>Tap tombol <b>+</b> di ponsel untuk catat instan &amp; filter riwayat lengkap di desktop.</span>
               </div>
             </button>
 
             <button class="feature-step glass-card" type="button" data-sakuku-beat="2">
               <div class="step-idx">03</div>
               <div class="step-text">
-                <strong>Analitik Visual Real-Time</strong>
-                <span>Grafik tren pemasukan-pengeluaran serta distribusi kategori otomatis.</span>
+                <strong>Laporan Visual Real-Time</strong>
+                <span>Grafik tren pemasukan-pengeluaran &amp; diagram distribusi kategori otomatis.</span>
+              </div>
+            </button>
+
+            <button class="feature-step glass-card" type="button" data-sakuku-beat="3">
+              <div class="step-idx">04</div>
+              <div class="step-text">
+                <strong>Target Tabungan (Goals)</strong>
+                <span>Rencanakan target dana darurat &amp; perangkat kerja dengan pelacakan progres.</span>
               </div>
             </button>
           </div>
 
           <div class="platform-badges">
             <span class="plat-pill">Web Desktop</span>
-            <span class="plat-pill">Mobile Responsive / PWA</span>
+            <span class="plat-pill">Mobile PWA</span>
             <span class="plat-pill">Intuitive UI/UX</span>
           </div>
         </div>
 
-        <!-- Right Visual Stage: Animated Laptop Close-Up + Floating Smartphone -->
+        <!-- Right Visual Stage: Crisp Laptop + Floating Smartphone with Real-Button Click Simulation -->
         <div class="sakuku-stage-col">
           <div class="device-stage beat-0" id="deviceStage">
 
             <!-- Soft Glow Halo Behind Devices -->
             <div class="device-halo"></div>
 
-            <!-- LAPTOP / DESKTOP DISPLAY MOCKUP -->
+            <!-- LAPTOP / DESKTOP DISPLAY MOCKUP (Exact 1280x800 / 16:10 Viewport) -->
             <div class="laptop-rig">
               <div class="laptop-lid">
                 <div class="laptop-camera"></div>
                 <div class="laptop-screen">
-                  <!-- Screen Slides (1010x640 viewport; Reports smoothly scrolls!) -->
-                  <div class="screen-slide is-active" data-slide="0">
+                  <div class="screen-slide is-active" data-desktop-slide="0">
                     <img src="assets/sakuku/desktop-dashboard.png" alt="SakuKu Desktop Dashboard" />
                   </div>
-                  <div class="screen-slide" data-slide="1">
+                  <div class="screen-slide" data-desktop-slide="1">
                     <img src="assets/sakuku/desktop-transactions.png" alt="SakuKu Desktop Transactions" />
                   </div>
-                  <div class="screen-slide slide-tall" data-slide="2">
-                    <img src="assets/sakuku/desktop-reports.png" alt="SakuKu Desktop Financial Reports" />
+                  <div class="screen-slide" data-desktop-slide="2">
+                    <img src="assets/sakuku/desktop-reports-top.png" alt="SakuKu Desktop Financial Reports Tren" />
                   </div>
-                  <!-- Subtle Animated Glass Reflection -->
+                  <div class="screen-slide slide-scroll-reveal" data-desktop-slide="3">
+                    <img src="assets/sakuku/desktop-reports-donut.png" alt="SakuKu Desktop Financial Reports Kategori" />
+                  </div>
+                  <div class="screen-slide" data-desktop-slide="4">
+                    <img src="assets/sakuku/desktop-saving-goals.png" alt="SakuKu Desktop Saving Goals" />
+                  </div>
+                  <!-- Subtle Glass Sheen -->
                   <div class="screen-sheen"></div>
-                  <!-- Soft Interactive Cursor Simulation -->
-                  <div class="sim-cursor" aria-hidden="true"></div>
+                  <!-- Real Precision Cursor Targeting Exact Sidebar Buttons -->
+                  <div class="real-cursor" id="desktopCursor" aria-hidden="true">
+                    <span class="cursor-click-ring" id="desktopClickRing"></span>
+                    <svg class="cursor-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5.5 3.2L19 13.6L12.6 14.5L15.6 20.6L13.1 21.8L10.1 15.7L5.5 19.6V3.2Z" fill="#0f172a" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                  </div>
                 </div>
               </div>
               <div class="laptop-base">
@@ -907,22 +952,25 @@
               <div class="laptop-shadow"></div>
             </div>
 
-            <!-- FLOATING SMARTPHONE MOCKUP -->
+            <!-- FLOATING SMARTPHONE MOCKUP (Exact 473x1024 / 390x844 Viewport) -->
             <div class="phone-rig">
               <div class="phone-body">
                 <div class="phone-island"></div>
                 <div class="phone-screen">
-                  <div class="screen-slide is-active" data-slide="0">
+                  <div class="screen-slide is-active" data-mobile-slide="0">
                     <img src="assets/sakuku/mobile-dashboard.png" alt="SakuKu Mobile Dashboard" />
                   </div>
-                  <div class="screen-slide" data-slide="1">
+                  <div class="screen-slide" data-mobile-slide="1">
                     <img src="assets/sakuku/mobile-input.png" alt="SakuKu Mobile Tambah Pengeluaran" />
                   </div>
-                  <div class="screen-slide" data-slide="2">
+                  <div class="screen-slide" data-mobile-slide="2">
                     <img src="assets/sakuku/mobile-reports.png" alt="SakuKu Mobile Financial Reports" />
                   </div>
-                  <!-- Subtle Tap Ripple Simulation -->
-                  <div class="sim-tap" aria-hidden="true"></div>
+                  <!-- Precision Finger Tap Indicator Targeting Exact Bottom-Bar Buttons -->
+                  <div class="real-tap" id="mobileTap" aria-hidden="true">
+                    <span class="tap-core"></span>
+                    <span class="tap-ring"></span>
+                  </div>
                 </div>
                 <div class="phone-homebar"></div>
               </div>
@@ -951,9 +999,6 @@
           <blockquote class="outro-quote">
             Teknologi terbaik lahir dari ide sederhana yang dirancang dengan empati dan dieksekusi dengan presisi.
           </blockquote>
-          <p class="outro-cta">
-            Mari mampir ke stand kami — coba langsung prototype <strong>SmartNest</strong> &amp; eksplorasi <strong>SakuKu</strong>.
-          </p>
 
           <div class="outro-divider"></div>
 

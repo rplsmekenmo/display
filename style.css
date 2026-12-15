@@ -76,39 +76,39 @@ button {
   pointer-events: none;
 }
 
+/* Soft Multi-Stop Radial Orbs (Zero runtime filter:blur overhead!) */
 .aurora-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(7.5rem);
   will-change: transform;
-  opacity: 0.72;
+  opacity: 0.88;
 }
 
 .orb-1 {
-  width: 52rem;
-  height: 52rem;
-  top: -16rem;
-  left: -10rem;
-  background: radial-gradient(circle, rgba(124, 77, 255, 0.24) 0%, rgba(124, 77, 255, 0) 70%);
-  animation: orbDrift1 22s ease-in-out infinite alternate;
+  width: 64rem;
+  height: 64rem;
+  top: -22rem;
+  left: -14rem;
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.2) 0%, rgba(124, 77, 255, 0.08) 38%, rgba(124, 77, 255, 0) 70%);
+  animation: orbDrift1 24s ease-in-out infinite alternate;
 }
 
 .orb-2 {
-  width: 56rem;
-  height: 56rem;
-  bottom: -20rem;
-  right: -10rem;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(56, 189, 248, 0) 70%);
-  animation: orbDrift2 26s ease-in-out infinite alternate;
+  width: 68rem;
+  height: 68rem;
+  bottom: -24rem;
+  right: -14rem;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.09) 40%, rgba(56, 189, 248, 0) 70%);
+  animation: orbDrift2 28s ease-in-out infinite alternate;
 }
 
 .orb-3 {
-  width: 40rem;
-  height: 40rem;
-  top: 26%;
-  left: 44%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(56, 189, 248, 0.08) 45%, rgba(255, 255, 255, 0) 72%);
-  animation: orbDrift3 19s ease-in-out infinite alternate;
+  width: 48rem;
+  height: 48rem;
+  top: 24%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.13) 0%, rgba(56, 189, 248, 0.06) 44%, rgba(255, 255, 255, 0) 72%);
+  animation: orbDrift3 22s ease-in-out infinite alternate;
 }
 
 .ambient-grid {
@@ -138,12 +138,10 @@ button {
 }
 
 /* ==========================================================================
-   SHARED GLASSMORPHISM PRIMITIVES
+   SHARED GLASSMORPHISM PRIMITIVES (Lightweight GPU-Friendly)
    ========================================================================== */
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
@@ -174,23 +172,23 @@ button {
 .hud-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.55rem 1.15rem;
+  gap: 0.65rem;
+  padding: 0.45rem 1.1rem 0.45rem 0.55rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.12);
   pointer-events: auto;
 }
 
-.brand-dot {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: var(--brand-gradient);
-  box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.14);
+.hud-logo-img {
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-name {
@@ -203,32 +201,102 @@ button {
 .hud-meta {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   pointer-events: auto;
 }
 
 .hud-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.52rem 1.05rem;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.1);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--ink-secondary);
-  transition: transform 0.25s var(--ease-expo), background 0.25s ease;
+  transition: transform 0.22s var(--ease-expo), background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 
 .control-btn:hover {
-  background: rgba(255, 255, 255, 0.96);
+  background: #ffffff;
   transform: translateY(-1px);
   color: var(--violet);
+}
+
+.control-btn.is-loop-active {
+  background: var(--brand-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -6px rgba(124, 77, 255, 0.45);
+}
+
+.control-btn.is-loop-active:hover {
+  color: #ffffff;
+}
+
+.control-btn.is-paused-active {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #b45309;
+}
+
+/* Gesture Feedback Toast & Edge Tap Flashes */
+.gesture-toast {
+  position: fixed;
+  top: 4.9rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-0.5rem);
+  z-index: 40;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(20, 18, 50, 0.86);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.32s var(--ease-expo);
+}
+
+.gesture-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.edge-flash {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%) scale(0.85);
+  z-index: 35;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(124, 77, 255, 0.22);
+  color: var(--violet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px -8px rgba(124, 77, 255, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-expo);
+}
+
+.edge-flash-left { left: 1.8rem; }
+.edge-flash-right { right: 1.8rem; }
+
+.edge-flash.is-visible {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
 }
 
 .live-dot {
@@ -309,22 +377,47 @@ button {
   text-align: center;
 }
 
+/* Option A: Symmetrical Dual-Logo Lockup Above Badge */
+.hero-logos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.7rem 1.85rem;
+  border-radius: 1.6rem;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 34px -12px rgba(79, 70, 229, 0.14);
+  margin-bottom: 1.25rem;
+}
+
+.hero-logo-img {
+  width: 4.1rem;
+  height: 4.1rem;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-lockup-sep {
+  width: 1px;
+  height: 2.75rem;
+  background: linear-gradient(180deg, transparent, rgba(124, 77, 255, 0.28), transparent);
+}
+
 .glass-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.65rem 1.45rem;
+  padding: 0.6rem 1.4rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid rgba(124, 77, 255, 0.16);
   box-shadow: 0 12px 32px -10px rgba(124, 77, 255, 0.16);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--violet);
-  margin-bottom: 2rem;
+  margin-bottom: 1.85rem;
 }
 
 .badge-spark {
@@ -631,7 +724,6 @@ button {
   height: 8.6rem;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(253, 224, 71, 0.34) 0%, rgba(253, 224, 71, 0) 70%);
-  animation: haloBreath 4.5s ease-in-out infinite alternate;
 }
 
 .sun-halo-inner {
@@ -645,11 +737,6 @@ button {
 @keyframes sunSlowSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
-}
-
-@keyframes haloBreath {
-  0% { transform: scale(0.92); opacity: 0.78; }
-  100% { transform: scale(1.1); opacity: 1; }
 }
 
 /* Nighttime Crescent Moon rises smoothly in an arc */
@@ -668,7 +755,6 @@ button {
   height: 3.5rem;
   position: relative;
   z-index: 2;
-  filter: drop-shadow(0 0 12px rgba(254, 243, 199, 0.55));
 }
 
 .moon-halo {
@@ -677,7 +763,6 @@ button {
   height: 7.4rem;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(224, 231, 255, 0.36) 0%, rgba(129, 140, 248, 0.14) 45%, transparent 72%);
-  animation: haloBreath 5.2s ease-in-out infinite alternate;
 }
 
 /* Subtle Night Ambient Contrast on Unlit Rooms & Caption */
@@ -695,7 +780,7 @@ button {
   color: #e2e8f0;
 }
 
-/* Gentle, Non-Aggressive Semi-3D Tilt Rig */
+/* Gentle, Lightweight Semi-3D Tilt Rig */
 .house-3d-rig {
   position: relative;
   z-index: 3;
@@ -704,20 +789,16 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  transform-style: preserve-3d;
-  animation: houseGentleTilt 12s ease-in-out infinite alternate;
+  animation: houseGentleTilt 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 @keyframes houseGentleTilt {
   0% {
-    transform: rotateX(3.2deg) rotateY(-5.2deg) translateY(0.15rem);
-  }
-  50% {
-    transform: rotateX(1.6deg) rotateY(0.4deg) translateY(-0.3rem);
+    transform: rotateY(-3.2deg) translateY(0.15rem);
   }
   100% {
-    transform: rotateX(3.5deg) rotateY(5.2deg) translateY(0.1rem);
+    transform: rotateY(3.2deg) translateY(-0.2rem);
   }
 }
 
@@ -860,7 +941,7 @@ button {
   100% { transform: scale(2.15); opacity: 0; }
 }
 
-/* Layered 3D Callout Chips Floating in Front of House */
+/* Layered Callout Chips Floating in Front of House */
 .callout-chip {
   position: absolute;
   display: inline-flex;
@@ -868,15 +949,12 @@ button {
   gap: 0.45rem;
   padding: 0.42rem 0.85rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 12px 26px -8px rgba(49, 46, 129, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 22px -8px rgba(49, 46, 129, 0.16);
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--ink-primary);
-  transform: translateZ(28px);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -1254,20 +1332,20 @@ button {
 .feature-steps {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  margin-bottom: 1.5rem;
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
 }
 
 .feature-step {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem 1.2rem;
-  border-radius: 1.25rem;
+  gap: 0.9rem;
+  padding: 0.82rem 1.1rem;
+  border-radius: 1.15rem;
   text-align: left;
   opacity: 0.65;
   transform: translateX(0);
-  transition: all 0.45s var(--ease-expo);
+  transition: all 0.4s var(--ease-expo);
 }
 
 .feature-step:hover {
@@ -1355,11 +1433,10 @@ button {
 
 .device-halo {
   position: absolute;
-  width: 44rem;
-  height: 30rem;
+  width: 48rem;
+  height: 34rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 77, 255, 0.22) 0%, rgba(56, 189, 248, 0.18) 48%, transparent 72%);
-  filter: blur(3.5rem);
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.18) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 72%);
   pointer-events: none;
 }
 
@@ -1395,11 +1472,11 @@ button {
   box-shadow: inset 0 0 0 1px #475569;
 }
 
-/* Exact 1010x640 (16:10) desktop screenshot aspect ratio */
+/* Exact 1280x800 (16:10) desktop screenshot aspect ratio */
 .laptop-screen {
   position: relative;
   width: 100%;
-  aspect-ratio: 1010 / 640;
+  aspect-ratio: 1280 / 800;
   border-radius: 0.65rem;
   overflow: hidden;
   background: #f8f9ff;
@@ -1477,11 +1554,11 @@ button {
   z-index: 8;
 }
 
-/* Exact 374x844 cropped mobile aspect ratio */
+/* Exact 473x1024 (390x844 Retina) mobile aspect ratio */
 .phone-screen {
   position: relative;
   width: 100%;
-  aspect-ratio: 374 / 844;
+  aspect-ratio: 473 / 1024;
   border-radius: 1.85rem;
   overflow: hidden;
   background: #f8f9ff;
@@ -1541,98 +1618,163 @@ button {
   image-rendering: -webkit-optimize-contrast;
 }
 
-/* Special handling for desktop-reports.png (1010x875 taller aspect ratio):
-   Fit full width and smoothly scroll vertically from top line chart to bottom donut chart! */
-.screen-slide.slide-tall img {
-  height: auto;
-  min-height: 100%;
-  object-fit: unset;
-  transform: translateY(0%);
+/* Smooth scroll-reveal transition between Reports Top -> Reports Donut */
+.screen-slide.slide-scroll-reveal {
+  transform: translateY(18px);
 }
 
-.screen-slide.slide-tall.is-active img {
-  animation: reportsGentleScroll 5s ease-in-out infinite alternate;
+.screen-slide.slide-scroll-reveal.is-active {
+  transform: translateY(0);
 }
 
-@keyframes reportsGentleScroll {
-  0%, 18% { transform: translateY(0%); }
-  82%, 100% { transform: translateY(-26.8%); }
-}
-
-/* Subtle glass sheen & interactive pointer hints */
+/* Subtle glass sheen */
 .screen-sheen {
   position: absolute;
   inset: 0;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 36%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 34%);
   pointer-events: none;
   z-index: 5;
 }
 
-.sim-cursor {
+/* REAL PRECISION DESKTOP CURSOR (Glides to Exact Sidebar Button Coordinates!) */
+.real-cursor {
   position: absolute;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
-  background: rgba(124, 77, 255, 0.25);
-  border: 2px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 12px rgba(124, 77, 255, 0.4);
-  z-index: 6;
+  left: 48%;
+  top: 44%;
+  z-index: 9;
   pointer-events: none;
-  animation: cursorGlide 9s ease-in-out infinite;
-}
-
-@keyframes cursorGlide {
-  0%, 100% { top: 34%; left: 46%; transform: scale(1); }
-  25% { top: 54%; left: 32%; transform: scale(0.92); }
-  50% { top: 24%; left: 74%; transform: scale(1); }
-  75% { top: 64%; left: 62%; transform: scale(0.94); }
-}
-
-.sim-tap {
-  position: absolute;
-  bottom: 14%;
-  left: 50%;
-  width: 2.2rem;
-  height: 2.2rem;
-  margin-left: -1.1rem;
-  border-radius: 50%;
-  border: 2px solid rgba(124, 77, 255, 0.7);
-  background: rgba(56, 189, 248, 0.18);
-  z-index: 6;
   opacity: 0;
-  pointer-events: none;
-  animation: tapPulse 4.6s ease-out infinite;
+  transition:
+    left 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    transform 0.16s ease;
+  will-change: left, top, transform;
 }
 
-@keyframes tapPulse {
-  0%, 60% { transform: scale(0.35); opacity: 0; }
-  72% { transform: scale(0.95); opacity: 0.9; }
+.real-cursor.is-visible {
+  opacity: 1;
+}
+
+.real-cursor.is-pressing .cursor-arrow {
+  transform: scale(0.84);
+}
+
+.cursor-arrow {
+  width: 1.45rem;
+  height: 1.45rem;
+  display: block;
+  transform-origin: 20% 14%;
+  transition: transform 0.14s ease;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.32));
+}
+
+.cursor-click-ring {
+  position: absolute;
+  top: 0.1rem;
+  left: 0.1rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-left: -0.95rem;
+  margin-top: -0.95rem;
+  border-radius: 50%;
+  border: 2.5px solid var(--violet);
+  background: rgba(124, 77, 255, 0.22);
+  opacity: 0;
+  transform: scale(0.25);
+  pointer-events: none;
+}
+
+.cursor-click-ring.is-popping {
+  animation: realClickRipple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes realClickRipple {
+  0% { transform: scale(0.25); opacity: 0.95; }
   100% { transform: scale(1.65); opacity: 0; }
 }
 
-/* 3 CAMERA CHOREOGRAPHY BEATS — Ultra-crisp subtle angles (never scale > 1.0 to avoid GPU blur!) */
-/* Beat 0: Balanced Hero Cross-Platform Overview */
+/* REAL PRECISION MOBILE FINGER TAP INDICATOR (Targets Exact Bottom-Bar Buttons!) */
+.real-tap {
+  position: absolute;
+  left: 50%;
+  top: 93.84%;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.real-tap .tap-core {
+  position: absolute;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-left: -0.675rem;
+  margin-top: -0.675rem;
+  border-radius: 50%;
+  background: rgba(124, 77, 255, 0.32);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(124, 77, 255, 0.45);
+}
+
+.real-tap .tap-ring {
+  position: absolute;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-left: -1.2rem;
+  margin-top: -1.2rem;
+  border-radius: 50%;
+  border: 2.5px solid var(--cyan);
+}
+
+.real-tap.is-tapping {
+  opacity: 1;
+}
+
+.real-tap.is-tapping .tap-core {
+  animation: mobileTapCore 0.65s ease-out forwards;
+}
+
+.real-tap.is-tapping .tap-ring {
+  animation: realClickRipple 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mobileTapCore {
+  0% { transform: scale(1.1); opacity: 0.95; }
+  45% { transform: scale(0.82); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0; }
+}
+
+/* 4 CAMERA CHOREOGRAPHY BEATS — Flat-Crisp 2D Rendering (Zero 3D texture resampling blur!) */
+/* Beat 0: Balanced Hero Cross-Platform Overview (Dashboard) */
 .device-stage.beat-0 .laptop-rig {
-  transform: translate3d(-4.2rem, -0.4rem, 0) rotateY(3.2deg) rotateX(1.2deg) scale(0.95);
+  transform: translate3d(-4.2rem, -0.4rem, 0) scale(0.96);
 }
 .device-stage.beat-0 .phone-rig {
-  transform: translate3d(0, 0, 28px) rotateY(-4deg) rotateX(1deg) scale(0.96);
+  transform: translate3d(0, 0, 0) scale(0.97);
 }
 
-/* Beat 1: Crisp Close-Up on Desktop Transactions + Phone Input Spotlight (Native 1:1 Scale!) */
+/* Beat 1: Crisp Close-Up on Desktop Transactions + Mobile Input (Native 1:1 Scale!) */
 .device-stage.beat-1 .laptop-rig {
-  transform: translate3d(-2.2rem, -0.9rem, 20px) rotateY(1.2deg) rotateX(0.6deg) scale(1);
+  transform: translate3d(-2.2rem, -0.8rem, 0) scale(1);
 }
 .device-stage.beat-1 .phone-rig {
-  transform: translate3d(-0.6rem, -0.6rem, 42px) rotateY(-2.2deg) rotateX(0.5deg) scale(1);
+  transform: translate3d(-0.6rem, -0.5rem, 0) scale(1);
 }
 
-/* Beat 2: Analytics Showcase (Smooth Scroll on Reports + Crisp Donut Chart) */
+/* Beat 2: Financial Reports (Line Chart -> Smooth Scroll to Donut + Mobile Reports) */
 .device-stage.beat-2 .laptop-rig {
-  transform: translate3d(-4.4rem, -0.3rem, 10px) rotateY(3.5deg) rotateX(1deg) scale(0.97);
+  transform: translate3d(-4.0rem, -0.4rem, 0) scale(0.98);
 }
 .device-stage.beat-2 .phone-rig {
-  transform: translate3d(0.2rem, -0.9rem, 36px) rotateY(-4.5deg) rotateX(1deg) scale(0.99);
+  transform: translate3d(0.2rem, -0.7rem, 0) scale(0.99);
+}
+
+/* Beat 3: Saving Goals Focus (Close-Up on Target Tabungan + Mobile Dashboard) */
+.device-stage.beat-3 .laptop-rig {
+  transform: translate3d(-2.6rem, -0.6rem, 0) scale(1);
+}
+.device-stage.beat-3 .phone-rig {
+  transform: translate3d(0.4rem, -0.3rem, 0) scale(0.96);
 }
 
 /* Floating Sync Pill */
@@ -1763,9 +1905,9 @@ button {
   gap: 0.7rem;
   padding: 0.55rem 0.75rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: 0 16px 40px -12px rgba(79, 70, 229, 0.14);
 }
