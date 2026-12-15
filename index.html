@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekayasa Perangkat Lunak — Interactive Exhibition Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Light-Glassmorphism Aurora Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Minimal Persistent Top HUD -->
+  <header class="top-hud">
+    <div class="hud-brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">REKAYASA PERANGKAT LUNAK</span>
+    </div>
+    <div class="hud-meta">
+      <div class="hud-pill status-pill">
+        <span class="live-dot"></span>
+        <span>EXHIBITION DISPLAY</span>
+      </div>
+      <button class="hud-pill control-btn" id="btnPause" type="button" title="Jeda / Lanjutkan (Spasi)">
+        <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="8" y1="5" x2="8" y2="19"></line>
+          <line x1="16" y1="5" x2="16" y2="19"></line>
+        </svg>
+        <svg id="iconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+          <polygon points="7,4 20,12 7,20"></polygon>
+        </svg>
+        <span id="pauseLabel">Auto</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main class="stage" id="stage">
+
+    <!-- ======================================================
+         SCENE 1: IDENTITAS JURUSAN
+    ======================================================= -->
+    <section class="scene scene-identity is-active" data-scene="0" data-duration="8000">
+      <div class="identity-wrap">
+        <div class="glass-badge anim-up" style="--d: 0.05s">
+          <span class="badge-spark"></span>
+          <span>PROGRAM KEAHLIAN · STAND PAMERAN KARYA</span>
+        </div>
+
+        <h1 class="identity-title anim-up" style="--d: 0.16s">
+          <span class="title-line">REKAYASA</span>
+          <span class="title-line gradient-text">PERANGKAT LUNAK</span>
+        </h1>
+
+        <p class="identity-tagline anim-up" style="--d: 0.28s">
+          Inovasi Tanpa Henti, Solusi Masa Kini
+        </p>
+
+        <div class="identity-highlights anim-up" style="--d: 0.42s">
+          <button class="highlight-card glass-card" type="button" data-jump="1">
+            <div class="hl-icon hl-iot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                <path d="M9.5 14.5a3.5 3.5 0 0 1 5 0"></path>
+                <circle cx="12" cy="17" r="1" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="hl-body">
+              <span class="hl-kicker">01 · PROTOTYPE IOT</span>
+              <strong>SmartNest</strong>
+              <span class="hl-desc">Miniatur Smart Home ESP32 &amp; Blynk IoT</span>
+            </div>
+          </button>
+
+          <div class="hl-divider" aria-hidden="true"></div>
+
+          <button class="highlight-card glass-card" type="button" data-jump="2">
+            <div class="hl-icon hl-app">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+                <path d="M16 12h4"></path>
+                <circle cx="16" cy="12" r="1.2" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="hl-body">
+              <span class="hl-kicker">02 · CROSS-PLATFORM APP</span>
+              <strong>SakuKu</strong>
+              <span class="hl-desc">Manajemen Keuangan Web &amp; Mobile</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SCENE 2: SMARTNEST — SEMI-3D ISOMETRIC CUTAWAY IOT
+    ======================================================= -->
+    <section class="scene scene-smartnest" data-scene="1" data-duration="18000">
+      <div class="smartnest-layout">
+
+        <!-- Left Visual Stage: Semi-3D Cutaway Isometric House -->
+        <div class="smartnest-stage-col">
+          <div class="house-scene-frame glass-card" id="smartnestFrame">
+            <!-- Smooth Dual-Layer Day & Night Sky with Celestial Bodies -->
+            <div class="sky-layer sky-day" aria-hidden="true"></div>
+            <div class="sky-layer sky-night" aria-hidden="true">
+              <!-- Twinkling Starfield (Upper Sky) -->
+              <svg class="sky-stars" viewBox="0 0 920 320" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tiny dot stars -->
+                <circle class="star s1" cx="76" cy="54" r="1.8" />
+                <circle class="star s2" cx="152" cy="92" r="1.4" />
+                <circle class="star s3" cx="228" cy="40" r="2.1" />
+                <circle class="star s4" cx="312" cy="76" r="1.5" />
+                <circle class="star s5" cx="445" cy="58" r="1.7" />
+                <circle class="star s6" cx="510" cy="36" r="2.0" />
+                <circle class="star s7" cx="568" cy="96" r="1.5" />
+                <circle class="star s8" cx="635" cy="48" r="1.6" />
+                <circle class="star s9" cx="722" cy="84" r="2.0" />
+                <circle class="star s10" cx="792" cy="46" r="1.5" />
+                <circle class="star s11" cx="854" cy="112" r="1.8" />
+                <circle class="star s12" cx="88" cy="148" r="1.4" />
+                <circle class="star s13" cx="496" cy="128" r="1.3" />
+                <circle class="star s14" cx="688" cy="152" r="1.6" />
+                <circle class="star s15" cx="834" cy="176" r="1.4" />
+                <!-- 4-point Sparkle Stars -->
+                <path class="star sparkle sp1" d="M274,50 L276,56 L282,58 L276,60 L274,66 L272,60 L266,58 L272,56 Z" />
+                <path class="star sparkle sp2" d="M598,64 L600,71 L607,73 L600,75 L598,82 L596,75 L589,73 L596,71 Z" />
+                <path class="star sparkle sp3" d="M760,126 L761.6,131 L767,132.6 L761.6,134.2 L760,139.2 L758.4,134.2 L753,132.6 L758.4,131 Z" />
+              </svg>
+            </div>
+
+            <!-- Sun & Crescent Moon Arc Layer -->
+            <div class="celestial-stage" aria-hidden="true">
+              <!-- Daytime Sun -->
+              <div class="celestial-sun">
+                <div class="sun-halo-outer"></div>
+                <div class="sun-halo-inner"></div>
+                <svg class="sun-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                  <g stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" opacity="0.72">
+                    <line x1="32" y1="4" x2="32" y2="11" />
+                    <line x1="32" y1="53" x2="32" y2="60" />
+                    <line x1="4" y1="32" x2="11" y2="32" />
+                    <line x1="53" y1="32" x2="60" y2="32" />
+                    <line x1="12.2" y1="12.2" x2="17.2" y2="17.2" />
+                    <line x1="46.8" y1="46.8" x2="51.8" y2="51.8" />
+                    <line x1="51.8" y1="12.2" x2="46.8" y2="17.2" />
+                    <line x1="17.2" y1="46.8" x2="12.2" y2="51.8" />
+                  </g>
+                  <circle cx="32" cy="32" r="15" fill="url(#sunCoreGrad)" />
+                  <defs>
+                    <radialGradient id="sunCoreGrad" cx="38%" cy="35%" r="68%">
+                      <stop offset="0%" stop-color="#fef9c3" />
+                      <stop offset="55%" stop-color="#fde047" />
+                      <stop offset="100%" stop-color="#f59e0b" />
+                    </radialGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <!-- Nighttime Crescent Moon -->
+              <div class="celestial-moon">
+                <div class="moon-halo"></div>
+                <svg class="moon-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="moonGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                      <stop offset="0%" stop-color="#fffbeb" />
+                      <stop offset="55%" stop-color="#fef3c7" />
+                      <stop offset="100%" stop-color="#c7d2fe" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M39.5,12.5 C27.2,12.8 17.5,22.8 17.5,35.2 C17.5,47.7 27.6,57.8 40.1,57.8 C45.8,57.8 51.0,55.7 54.9,52.2 C43.2,52.6 33.4,43.3 33.4,31.5 C33.4,23.6 37.8,16.7 44.3,13.1 C42.8,12.7 41.2,12.5 39.5,12.5 Z" fill="url(#moonGrad)" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Gentle 3D Tilt Wrapper -->
+            <div class="house-3d-rig" id="house3dRig">
+              <!-- High-Precision Architectural Cutaway Miniature SVG -->
+              <svg class="smartnest-svg" viewBox="0 0 920 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Model Semi-3D Cutaway SmartNest IoT">
+                <defs>
+                  <!-- Platform & Grass Gradients -->
+                  <linearGradient id="grassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#86efac" />
+                    <stop offset="55%" stop-color="#4ade80" />
+                    <stop offset="100%" stop-color="#22c55e" />
+                  </linearGradient>
+                  <linearGradient id="plinthFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#cbd5e1" />
+                    <stop offset="100%" stop-color="#94a3b8" />
+                  </linearGradient>
+                  <linearGradient id="plinthSide" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#94a3b8" />
+                    <stop offset="100%" stop-color="#64748b" />
+                  </linearGradient>
+                  <linearGradient id="drivewayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#e2e8f0" />
+                    <stop offset="100%" stop-color="#cbd5e1" />
+                  </linearGradient>
+
+                  <!-- Roof & Exterior Gradients (Modern Sage-Slate & Crisp White) -->
+                  <linearGradient id="roofSlopeMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#64748b" />
+                    <stop offset="50%" stop-color="#475569" />
+                    <stop offset="100%" stop-color="#334155" />
+                  </linearGradient>
+                  <linearGradient id="roofTopPlane" x1="0%" y1="0%" x2="100%" y2="60%">
+                    <stop offset="0%" stop-color="#8b9cb5" />
+                    <stop offset="100%" stop-color="#5b6e87" />
+                  </linearGradient>
+                  <linearGradient id="roofFascia" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c9082" />
+                    <stop offset="100%" stop-color="#5b7062" />
+                  </linearGradient>
+                  <linearGradient id="wallExteriorSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f1f5f9" />
+                    <stop offset="100%" stop-color="#dbe4f0" />
+                  </linearGradient>
+
+                  <!-- Room Interior Back Walls -->
+                  <linearGradient id="wallKamar1" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f0fdf4" />
+                    <stop offset="100%" stop-color="#dcfce7" />
+                  </linearGradient>
+                  <linearGradient id="wallKamar2" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#eff6ff" />
+                    <stop offset="100%" stop-color="#dbeafe" />
+                  </linearGradient>
+                  <linearGradient id="wallMakan" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fffbeb" />
+                    <stop offset="100%" stop-color="#fef3c7" />
+                  </linearGradient>
+                  <linearGradient id="wallTamu" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#ede9fe" />
+                  </linearGradient>
+                  <linearGradient id="wallBagasi" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#e2e8f0" />
+                    <stop offset="100%" stop-color="#cbd5e1" />
+                  </linearGradient>
+
+                  <!-- Floor Wood / Concrete Gradients -->
+                  <linearGradient id="woodFloor" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#e7cda9" />
+                    <stop offset="100%" stop-color="#d4ae7e" />
+                  </linearGradient>
+                  <linearGradient id="garageFloor" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#cbd5e1" />
+                    <stop offset="100%" stop-color="#94a3b8" />
+                  </linearGradient>
+
+                  <!-- Warm Smart Lamp Light Cone -->
+                  <radialGradient id="warmLampCone" cx="50%" cy="6%" r="85%" fx="50%" fy="6%">
+                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.92" />
+                    <stop offset="32%" stop-color="#fde047" stop-opacity="0.48" />
+                    <stop offset="72%" stop-color="#fbbf24" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+                  </radialGradient>
+
+                  <!-- RGB Party Light Cones for Garasi (Left & Right Flanking Main Lamp) -->
+                  <radialGradient id="rgbConeLeft" cx="50%" cy="4%" r="88%" fx="50%" fy="4%">
+                    <stop offset="0%" stop-color="#d946ef" stop-opacity="0.92" />
+                    <stop offset="42%" stop-color="#8b5cf6" stop-opacity="0.52" />
+                    <stop offset="80%" stop-color="#ec4899" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="rgbConeRight" cx="50%" cy="4%" r="88%" fx="50%" fy="4%">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.92" />
+                    <stop offset="42%" stop-color="#3b82f6" stop-opacity="0.52" />
+                    <stop offset="80%" stop-color="#10b981" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                  </radialGradient>
+
+                  <!-- Red Car Body Gradient -->
+                  <linearGradient id="redCarBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f87171" />
+                    <stop offset="35%" stop-color="#ef4444" />
+                    <stop offset="100%" stop-color="#b91c1c" />
+                  </linearGradient>
+                  <linearGradient id="redCarCabin" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fca5a5" />
+                    <stop offset="50%" stop-color="#ef4444" />
+                    <stop offset="100%" stop-color="#dc2626" />
+                  </linearGradient>
+
+                  <!-- LCD Backlight Glow -->
+                  <linearGradient id="lcdScreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#bef264" />
+                    <stop offset="50%" stop-color="#a3e635" />
+                    <stop offset="100%" stop-color="#65a30d" />
+                  </linearGradient>
+
+                  <!-- Soft Drop Shadow Filter -->
+                  <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+                    <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#312e81" flood-opacity="0.16" />
+                  </filter>
+                  <filter id="lampGlowFilter" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter id="lcdGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- ========== 3D ARCHITECTURAL LAWN BASE / PLINTH ========== -->
+                <g class="lawn-base" filter="url(#softShadow)">
+                  <!-- Top Grass Surface (3D Isometric Trapezoid) -->
+                  <polygon points="88,464 832,464 888,526 32,526" fill="url(#grassTop)" />
+                  <!-- Subtle Grass Texture Stripes -->
+                  <polygon points="106,474 814,474 830,490 90,490" fill="#ffffff" opacity="0.10" />
+                  <polygon points="68,504 852,504 868,518 52,518" fill="#15803d" opacity="0.08" />
+
+                  <!-- Front Plinth Thickness -->
+                  <polygon points="32,526 888,526 888,546 32,546" fill="url(#plinthFront)" />
+                  <polygon points="32,546 888,546 878,554 42,554" fill="#64748b" opacity="0.4" />
+
+                  <!-- Stepping Stone Walkway to Living & Dining Area -->
+                  <polygon points="295,486 355,486 362,500 288,500" fill="#f1f5f9" opacity="0.92" />
+                  <polygon points="286,506 364,506 372,521 278,521" fill="#e2e8f0" opacity="0.95" />
+
+                  <!-- Garage Concrete Driveway Apron -->
+                  <polygon points="592,474 794,474 824,526 576,526" fill="url(#drivewayGrad)" />
+                  <line x1="608" y1="478" x2="594" y2="524" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5" opacity="0.7" />
+                  <line x1="778" y1="478" x2="804" y2="524" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5" opacity="0.7" />
+
+                  <!-- Minimalist Garden Bushes / Landscape Accents -->
+                  <g class="garden-foliage">
+                    <ellipse cx="96" cy="482" rx="26" ry="14" fill="#16a34a" />
+                    <ellipse cx="86" cy="476" rx="18" ry="11" fill="#22c55e" />
+                    <ellipse cx="110" cy="478" rx="14" ry="9" fill="#4ade80" />
+
+                    <ellipse cx="145" cy="496" rx="18" ry="9" fill="#15803d" />
+                    <ellipse cx="140" cy="492" rx="13" ry="7" fill="#4ade80" />
+
+                    <ellipse cx="826" cy="480" rx="22" ry="12" fill="#16a34a" />
+                    <ellipse cx="834" cy="474" rx="14" ry="9" fill="#4ade80" />
+                  </g>
+                </g>
+
+                <!-- ========== HOUSE EXTERIOR 3D DEPTH SHELL ========== -->
+                <!-- Back-Right & Left Outer Depth Planes -->
+                <g class="house-shell">
+                  <!-- Left Outer Side Wall (3D receding depth) -->
+                  <polygon points="104,196 132,174 132,452 104,474" fill="url(#wallExteriorSide)" stroke="#cbd5e1" stroke-width="1" />
+                  <!-- Right Outer Side Wall of Garage (slight depth edge) -->
+                  <polygon points="798,320 822,302 822,456 798,474" fill="#cbd5e1" />
+                  <!-- Back Roof Plane of Main House (3D top slant) -->
+                  <polygon points="246,72 586,184 562,196 246,96" fill="url(#roofTopPlane)" />
+                  <!-- Main Sloped Roof Front Cutaway Fascia (Sage-Green architectural trim) -->
+                  <polygon points="246,96 562,196 246,196" fill="url(#roofFascia)" />
+                  <!-- Roof Attic Modern Window Detail -->
+                  <polygon points="274,132 372,162 372,182 274,182" fill="#e2e8f0" stroke="#ffffff" stroke-width="3" />
+                  <line x1="306" y1="142" x2="306" y2="182" stroke="#ffffff" stroke-width="2.5" />
+                  <line x1="338" y1="152" x2="338" y2="182" stroke="#ffffff" stroke-width="2.5" />
+                  <line x1="274" y1="164" x2="372" y2="164" stroke="#ffffff" stroke-width="2.5" />
+
+                  <!-- Roof Flat Terrace Left (where LCD 16x2 + Buzzer sit, matching real photo!) -->
+                  <polygon points="104,196 132,174 268,174 246,196" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" />
+
+                  <!-- Garage Sloped Roof 3D Plane -->
+                  <polygon points="562,248 822,302 798,320 562,268" fill="url(#roofTopPlane)" />
+                  <!-- Garage Roof Front Cutaway Fascia -->
+                  <polygon points="562,268 798,320 562,320" fill="url(#roofFascia)" />
+                </g>
+
+                <!-- ========== ROOM 1: KAMAR 1 (TOP LEFT) ========== -->
+                <g class="room-group" id="room-kamar1" data-room="kamar1">
+                  <!-- Interior 3D Box (Ceiling, Left Wall, Right Wall, Back Wall, Floor) -->
+                  <polygon points="138,224 334,224 334,316 138,316" fill="url(#wallKamar1)" />
+                  <!-- Left Inner Wall Perspective -->
+                  <polygon points="116,204 138,224 138,316 116,334" fill="#d1fae5" />
+                  <!-- Right Inner Wall Perspective -->
+                  <polygon points="334,224 342,204 342,334 334,316" fill="#bbf7d0" />
+                  <!-- Ceiling Plane -->
+                  <polygon points="116,204 342,204 334,224 138,224" fill="#f8fafc" />
+                  <!-- Wood Floor Plane -->
+                  <polygon points="138,316 334,316 342,334 116,334" fill="url(#woodFloor)" />
+
+                  <!-- Furniture: Minimalist Bed (Sage), Nightstand, Dresser, Framed Leaf -->
+                  <g class="furniture">
+                    <!-- Wall Frame -->
+                    <rect x="190" y="242" width="32" height="36" rx="3" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+                    <path d="M206,270 C206,256 214,252 214,252 C214,252 204,250 199,261 C198,264 202,269 206,270 Z" fill="#4ade80" />
+                    <!-- Bed Headboard & Mattress -->
+                    <rect x="150" y="282" width="84" height="34" rx="4" fill="#d6b892" />
+                    <rect x="154" y="294" width="76" height="24" rx="4" fill="#86efac" />
+                    <rect x="154" y="288" width="34" height="14" rx="4" fill="#ffffff" />
+                    <rect x="192" y="288" width="34" height="14" rx="4" fill="#ffffff" />
+                    <!-- Bed 3D Front Base -->
+                    <polygon points="150,316 234,316 230,326 144,326" fill="#4ade80" />
+                    <rect x="144" y="324" width="86" height="8" rx="2" fill="#b08968" />
+                    <!-- Nightstand -->
+                    <rect x="242" y="298" width="28" height="24" rx="2" fill="#e6ccb2" stroke="#c8a986" stroke-width="1" />
+                    <circle cx="256" cy="306" r="1.8" fill="#8c6d46" />
+                    <!-- Small Dresser -->
+                    <rect x="280" y="268" width="44" height="54" rx="3" fill="#e6ccb2" stroke="#c8a986" stroke-width="1" />
+                    <line x1="284" y1="286" x2="320" y2="286" stroke="#c8a986" stroke-width="1.2" />
+                    <line x1="284" y1="304" x2="320" y2="304" stroke="#c8a986" stroke-width="1.2" />
+                  </g>
+
+                  <!-- LDR Light Sensor Module in Kamar 1 (Exact Real Miniature Position!) -->
+                  <g class="iot-sensor-ldr sensor-pulse-node" id="sensorLdr">
+                    <circle class="sense-ring ldr-ring" cx="314" cy="231" r="10" fill="none" stroke="#f59e0b" stroke-width="2" />
+                    <rect x="306" y="220" width="16" height="22" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1" />
+                    <circle cx="314" cy="228" r="4" fill="#f59e0b" class="ldr-eye" />
+                    <circle cx="314" cy="237" r="2.3" fill="#22c55e" class="dht-led" />
+                  </g>
+
+                  <!-- Ceiling Smart Lamp & Dynamic Warm Glow Cone -->
+                  <g class="room-light" id="light-kamar1">
+                    <polygon class="lamp-cone" points="212,214 246,214 338,334 118,334" fill="url(#warmLampCone)" />
+                    <ellipse cx="229" cy="213" rx="16" ry="4.5" fill="#e2e8f0" />
+                    <ellipse class="lamp-bulb" cx="229" cy="215" rx="12" ry="3.5" fill="#fef08a" filter="url(#lampGlowFilter)" />
+                  </g>
+                  <text class="room-tag" x="130" y="238">KAMAR 1</text>
+                </g>
+
+                <!-- ========== ROOM 2: KAMAR 2 (TOP MIDDLE) ========== -->
+                <g class="room-group" id="room-kamar2" data-room="kamar2">
+                  <polygon points="366,224 540,224 540,316 366,316" fill="url(#wallKamar2)" />
+                  <polygon points="354,204 366,224 366,316 354,334" fill="#dbeafe" />
+                  <polygon points="540,224 552,204 552,334 540,316" fill="#bfdbfe" />
+                  <polygon points="354,204 552,204 540,224 366,224" fill="#f8fafc" />
+                  <polygon points="366,316 540,316 552,334 354,334" fill="url(#woodFloor)" />
+
+                  <!-- Furniture: Study Desk, Blue Bed, Wardrobe -->
+                  <g class="furniture">
+                    <!-- Wall Cloud Frame -->
+                    <rect x="424" y="242" width="34" height="30" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+                    <circle cx="438" cy="258" r="6" fill="#bfdbfe" />
+                    <circle cx="445" cy="259" r="5" fill="#93c5fd" />
+                    <!-- Desk -->
+                    <rect x="366" y="284" width="32" height="6" rx="1.5" fill="#cfa97e" />
+                    <rect x="369" y="290" width="4" height="32" fill="#b08968" />
+                    <rect x="392" y="290" width="4" height="32" fill="#b08968" />
+                    <rect x="374" y="274" width="16" height="10" rx="1" fill="#475569" />
+                    <!-- Single Bed (Sky Blue, Compact & Centered Pillow!) -->
+                    <rect x="420" y="286" width="54" height="30" rx="4" fill="#d6b892" />
+                    <rect x="424" y="295" width="46" height="23" rx="4" fill="#60a5fa" />
+                    <rect x="434" y="289" width="26" height="11" rx="4" fill="#ffffff" />
+                    <polygon points="420,316 474,316 476,326 418,326" fill="#3b82f6" />
+                    <rect x="418" y="324" width="58" height="8" rx="2" fill="#b08968" />
+                    <!-- Wardrobe -->
+                    <rect x="494" y="250" width="40" height="74" rx="3" fill="#e6ccb2" stroke="#c8a986" stroke-width="1" />
+                    <line x1="514" y1="252" x2="514" y2="324" stroke="#c8a986" stroke-width="1.2" />
+                    <circle cx="510" cy="290" r="1.6" fill="#8c6d46" />
+                    <circle cx="518" cy="290" r="1.6" fill="#8c6d46" />
+                  </g>
+
+                  <!-- Ceiling Smart Lamp -->
+                  <g class="room-light" id="light-kamar2">
+                    <polygon class="lamp-cone" points="436,214 470,214 550,334 356,334" fill="url(#warmLampCone)" />
+                    <ellipse cx="453" cy="213" rx="16" ry="4.5" fill="#e2e8f0" />
+                    <ellipse class="lamp-bulb" cx="453" cy="215" rx="12" ry="3.5" fill="#fef08a" filter="url(#lampGlowFilter)" />
+                  </g>
+                  <text class="room-tag" x="368" y="238">KAMAR 2</text>
+                </g>
+
+                <!-- ========== ROOM 3: RUANG MAKAN (BOTTOM LEFT) ========== -->
+                <g class="room-group" id="room-makan" data-room="makan">
+                  <polygon points="138,360 334,360 334,452 138,452" fill="url(#wallMakan)" />
+                  <polygon points="116,346 138,360 138,452 116,474" fill="#fef3c7" />
+                  <polygon points="334,360 342,346 342,474 334,452" fill="#fde68a" />
+                  <polygon points="116,346 342,346 334,360 138,360" fill="#f8fafc" />
+                  <polygon points="138,452 334,452 342,474 116,474" fill="url(#woodFloor)" />
+
+                  <!-- Furniture: Potted Plant, Dining Table & 2 Chairs -->
+                  <g class="furniture">
+                    <!-- Wall Frame -->
+                    <rect x="210" y="376" width="32" height="32" rx="3" fill="#ffffff" stroke="#fcd34d" stroke-width="2" />
+                    <circle cx="226" cy="392" r="7" fill="#fb923c" />
+                    <!-- Potted Plant -->
+                    <rect x="148" y="438" width="22" height="22" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+                    <ellipse cx="159" cy="426" rx="14" ry="12" fill="#22c55e" />
+                    <ellipse cx="153" cy="420" rx="8" ry="10" fill="#4ade80" />
+                    <!-- Chairs -->
+                    <rect x="184" y="424" width="16" height="36" rx="2" fill="#c8a986" />
+                    <rect x="266" y="424" width="16" height="36" rx="2" fill="#c8a986" />
+                    <!-- Dining Table -->
+                    <polygon points="198,426 268,426 274,435 192,435" fill="#e6ccb2" stroke="#b08968" stroke-width="1" />
+                    <rect x="202" y="435" width="5" height="28" fill="#b08968" />
+                    <rect x="259" y="435" width="5" height="28" fill="#b08968" />
+                    <!-- Tiny Flower Vase -->
+                    <rect x="229" y="418" width="8" height="10" rx="2" fill="#ffffff" />
+                    <circle cx="233" cy="415" r="4" fill="#facc15" />
+                  </g>
+
+                  <!-- DHT Temp & Humidity Sensor in Ruang Makan / Dapur -->
+                  <g class="iot-sensor-dht sensor-pulse-node" id="sensorDht">
+                    <circle class="sense-ring dht-ring" cx="314" cy="378" r="10" fill="none" stroke="#0ea5e9" stroke-width="2" />
+                    <rect x="305" y="366" width="18" height="23" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1" />
+                    <rect x="308" y="370" width="12" height="10" rx="1.5" fill="#38bdf8" class="dht-grid" />
+                    <line x1="312" y1="370" x2="312" y2="380" stroke="#0284c7" stroke-width="0.9" />
+                    <line x1="316" y1="370" x2="316" y2="380" stroke="#0284c7" stroke-width="0.9" />
+                    <line x1="308" y1="375" x2="320" y2="375" stroke="#0284c7" stroke-width="0.9" />
+                    <circle cx="314" cy="385" r="2.2" fill="#22c55e" class="dht-led" />
+                  </g>
+
+                  <!-- Ceiling Smart Lamp -->
+                  <g class="room-light" id="light-makan">
+                    <polygon class="lamp-cone" points="212,354 246,354 338,474 118,474" fill="url(#warmLampCone)" />
+                    <ellipse cx="229" cy="353" rx="16" ry="4.5" fill="#e2e8f0" />
+                    <ellipse class="lamp-bulb" cx="229" cy="355" rx="12" ry="3.5" fill="#fef08a" filter="url(#lampGlowFilter)" />
+                  </g>
+                  <text class="room-tag" x="130" y="374">RUANG MAKAN · DAPUR</text>
+                </g>
+
+                <!-- ========== ROOM 4: RUANG TAMU (BOTTOM MIDDLE) ========== -->
+                <g class="room-group" id="room-tamu" data-room="tamu">
+                  <polygon points="366,360 540,360 540,452 366,452" fill="url(#wallTamu)" />
+                  <polygon points="354,346 366,360 366,452 354,474" fill="#ede9fe" />
+                  <polygon points="540,360 552,346 552,474 540,452" fill="#ddd6fe" />
+                  <polygon points="354,346 552,346 540,360 366,360" fill="#f8fafc" />
+                  <polygon points="366,452 540,452 552,474 354,474" fill="url(#woodFloor)" />
+
+                  <!-- Furniture: Sofa, Coffee Table, TV Console & Smart TV -->
+                  <g class="furniture">
+                    <!-- Wall Shelf + Mini Plant -->
+                    <rect x="442" y="384" width="44" height="5" rx="2" fill="#c8a986" />
+                    <circle cx="454" cy="378" r="6" fill="#4ade80" />
+                    <rect x="468" y="372" width="12" height="12" rx="2" fill="#a78bfa" />
+                    <!-- Sofa -->
+                    <rect x="372" y="418" width="90" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                    <rect x="376" y="434" width="82" height="22" rx="4" fill="#f1f5f9" />
+                    <!-- Throw Pillows -->
+                    <rect x="382" y="422" width="14" height="13" rx="3" fill="#8b5cf6" opacity="0.8" />
+                    <rect x="440" y="422" width="14" height="13" rx="3" fill="#38bdf8" opacity="0.85" />
+                    <!-- Coffee Table -->
+                    <polygon points="416,450 472,450 478,458 410,458" fill="#d6b892" />
+                    <rect x="416" y="458" width="4" height="10" fill="#b08968" />
+                    <rect x="468" y="458" width="4" height="10" fill="#b08968" />
+                    <!-- TV Console & Smart TV -->
+                    <rect x="498" y="434" width="42" height="28" rx="2" fill="#d6b892" />
+                    <rect x="504" y="402" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+                    <rect x="507" y="405" width="26" height="20" rx="1.5" fill="#38bdf8" opacity="0.28" />
+                    <rect x="517" y="428" width="6" height="6" fill="#475569" />
+                  </g>
+
+                  <!-- Ceiling Smart Lamp -->
+                  <g class="room-light" id="light-tamu">
+                    <polygon class="lamp-cone" points="436,354 470,354 550,474 356,474" fill="url(#warmLampCone)" />
+                    <ellipse cx="453" cy="353" rx="16" ry="4.5" fill="#e2e8f0" />
+                    <ellipse class="lamp-bulb" cx="453" cy="355" rx="12" ry="3.5" fill="#fef08a" filter="url(#lampGlowFilter)" />
+                  </g>
+                  <text class="room-tag" x="368" y="374">RUANG TAMU</text>
+                </g>
+
+                <!-- ========== ROOM 5: GARASI (BOTTOM RIGHT WING) ========== -->
+                <g class="room-group" id="room-garasi" data-room="garasi">
+                  <polygon points="576,338 776,338 776,452 576,452" fill="url(#wallBagasi)" />
+                  <polygon points="564,324 576,338 576,452 564,474" fill="#cbd5e1" />
+                  <polygon points="776,338 794,324 794,474 776,452" fill="#94a3b8" />
+                  <polygon points="564,324 794,324 776,338 576,338" fill="#e2e8f0" />
+                  <polygon points="576,452 776,452 794,474 564,474" fill="url(#garageFloor)" />
+
+                  <!-- Triangular Corner Gussets (Matching Real Miniature Photo 4 & 8!) -->
+                  <polygon points="564,324 600,324 564,360" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+                  <polygon points="794,324 758,324 794,360" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+
+                  <!-- Garage Parking Lines -->
+                  <line x1="600" y1="454" x2="588" y2="472" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+                  <line x1="726" y1="454" x2="738" y2="472" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+
+                  <!-- Storage Rack on Right Wall -->
+                  <g class="furniture">
+                    <rect x="742" y="388" width="32" height="68" rx="2" fill="none" stroke="#b08968" stroke-width="2.5" />
+                    <line x1="742" y1="410" x2="774" y2="410" stroke="#b08968" stroke-width="2" />
+                    <line x1="742" y1="432" x2="774" y2="432" stroke="#b08968" stroke-width="2" />
+                    <rect x="747" y="396" width="20" height="12" rx="1.5" fill="#e6ccb2" />
+                    <rect x="749" y="418" width="18" height="12" rx="1.5" fill="#d4ae7e" />
+
+                    <!-- Sleek Sporty RED Miniature Car (Front 3/4 View) -->
+                    <g class="mini-car">
+                      <!-- Ground Shadow -->
+                      <ellipse cx="662" cy="466" rx="54" ry="8" fill="#0f172a" opacity="0.24" />
+                      <!-- Wheels -->
+                      <rect x="618" y="446" width="16" height="18" rx="4" fill="#1e293b" />
+                      <rect x="692" y="446" width="16" height="18" rx="4" fill="#1e293b" />
+                      <!-- Cabin -->
+                      <path d="M628,422 L638,402 Q642,398 650,398 L678,398 Q686,398 690,402 L700,422 Z" fill="url(#redCarCabin)" stroke="#b91c1c" stroke-width="1.3" />
+                      <!-- Windshield -->
+                      <path d="M635,420 L643,405 L683,405 L691,420 Z" fill="#1e293b" />
+                      <path d="M645,407 L662,407 L652,418 L639,418 Z" fill="#94a3b8" opacity="0.4" />
+                      <!-- Main Red Body -->
+                      <rect x="614" y="420" width="98" height="34" rx="9" fill="url(#redCarBody)" stroke="#991b1b" stroke-width="1.3" />
+                      <!-- Glossy Hood Highlight -->
+                      <rect x="626" y="423" width="74" height="4" rx="2" fill="#fecaca" opacity="0.45" />
+                      <!-- Grille & Headlights -->
+                      <rect x="644" y="438" width="38" height="10" rx="4" fill="#1e293b" />
+                      <rect x="622" y="434" width="16" height="8" rx="3" fill="#fef08a" />
+                      <rect x="688" y="434" width="16" height="8" rx="3" fill="#fef08a" />
+                    </g>
+                  </g>
+
+                  <!-- 2 RGB Party Lights Flanking Main Garage Lamp (Left & Right) -->
+                  <g class="garage-rgb-lights" id="garageRgbLights">
+                    <!-- Left RGB Lamp -->
+                    <g class="rgb-fixture rgb-left">
+                      <polygon class="rgb-cone rgb-cone-left" points="602,336 622,336 672,474 566,474" fill="url(#rgbConeLeft)" />
+                      <rect x="604" y="330" width="16" height="6" rx="2" fill="#334155" />
+                      <ellipse class="rgb-bulb rgb-bulb-left" cx="612" cy="337" rx="7" ry="3" fill="#cbd5e1" />
+                    </g>
+                    <!-- Right RGB Lamp -->
+                    <g class="rgb-fixture rgb-right">
+                      <polygon class="rgb-cone rgb-cone-right" points="706,336 726,336 786,474 664,474" fill="url(#rgbConeRight)" />
+                      <rect x="708" y="330" width="16" height="6" rx="2" fill="#334155" />
+                      <ellipse class="rgb-bulb rgb-bulb-right" cx="716" cy="337" rx="7" ry="3" fill="#cbd5e1" />
+                    </g>
+                  </g>
+
+                  <!-- Buzzer Module Mounted in Garasi (Doorbell & Kitchen Overheat Alarm!) -->
+                  <g class="buzzer-module" id="buzzerModule" transform="translate(740, 332)">
+                    <!-- Animated Sound Wave Rings -->
+                    <circle class="buzzer-ring ring-1" cx="12" cy="12" r="13" fill="none" stroke="#ef4444" stroke-width="2.2" />
+                    <circle class="buzzer-ring ring-2" cx="12" cy="12" r="22" fill="none" stroke="#f97316" stroke-width="1.8" />
+                    <!-- Buzzer Body -->
+                    <rect x="2" y="2" width="20" height="19" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1" />
+                    <circle cx="12" cy="10" r="4.5" fill="#0f172a" stroke="#64748b" stroke-width="1" />
+                    <circle class="buzzer-led" cx="12" cy="17.5" r="2" fill="#ef4444" />
+                  </g>
+
+                  <!-- Main Pendant Garage Lamp -->
+                  <g class="room-light" id="light-garasi">
+                    <line x1="664" y1="324" x2="664" y2="346" stroke="#475569" stroke-width="2" />
+                    <polygon class="lamp-cone" points="648,354 680,354 786,474 568,474" fill="url(#warmLampCone)" />
+                    <path d="M652,354 Q664,342 676,354 Z" fill="#475569" />
+                    <ellipse class="lamp-bulb" cx="664" cy="355" rx="10" ry="3.5" fill="#fef08a" filter="url(#lampGlowFilter)" />
+                  </g>
+                  <text class="room-tag" x="582" y="354">GARASI</text>
+                </g>
+
+                <!-- ========== STRUCTURAL CUTAWAY FRAME (CRISP WHITE WALLS) ========== -->
+                <g class="cutaway-frame" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2">
+                  <!-- Outer Left Vertical Frame -->
+                  <rect x="104" y="196" width="12" height="278" />
+                  <!-- Middle Vertical Divider (between Left & Middle Col) -->
+                  <rect x="342" y="196" width="12" height="278" />
+                  <!-- Main Right Divider (between Main House & Garage) -->
+                  <rect x="552" y="196" width="12" height="278" />
+                  <!-- Garage Outer Right Frame -->
+                  <rect x="790" y="318" width="10" height="156" />
+                  <!-- Roof Top Horizontal Cap -->
+                  <rect x="104" y="194" width="460" height="11" />
+                  <!-- Floor 2 Slab Divider -->
+                  <rect x="104" y="334" width="460" height="12" />
+                  <!-- Garage Roof Cap -->
+                  <rect x="552" y="316" width="248" height="10" />
+                  <!-- Ground Floor Sill -->
+                  <rect x="104" y="470" width="696" height="8" rx="2" />
+                </g>
+
+                <!-- ========== ROOFTOP IOT MODULE: LCD 16x2 (CLEAN TERRACE) ========== -->
+                <g class="rooftop-iot">
+                  <!-- LCD 16x2 Module Sitting on Top-Left Roof Terrace -->
+                  <g class="lcd-module" transform="translate(132, 140)">
+                    <!-- Stand Bracket -->
+                    <rect x="4" y="44" width="84" height="10" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1" />
+                    <!-- PCB Board -->
+                    <rect x="0" y="0" width="92" height="46" rx="5" fill="#15803d" stroke="#166534" stroke-width="1.5" />
+                    <!-- Pin Header Dots -->
+                    <circle cx="8" cy="6" r="1.6" fill="#fde047" />
+                    <circle cx="15" cy="6" r="1.6" fill="#fde047" />
+                    <circle cx="22" cy="6" r="1.6" fill="#fde047" />
+                    <circle cx="29" cy="6" r="1.6" fill="#fde047" />
+                    <!-- Glowing Backlit LCD Screen -->
+                    <rect x="6" y="11" width="80" height="29" rx="3" fill="url(#lcdScreenGrad)" filter="url(#lcdGlow)" />
+                    <text id="lcdLine1" x="11" y="23" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="600" fill="#1a2e05">T:26.4C H:58%</text>
+                    <text id="lcdLine2" x="11" y="35" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="600" fill="#1a2e05">DAY · LAMPS OFF</text>
+                  </g>
+                </g>
+
+                <!-- ========== WIRELESS CLOUD CONNECTION ARC (ESP32 -> BLYNK) ========== -->
+                <g class="iot-signal-layer">
+                  <path class="signal-arc" d="M 322,222 Q 420,90 610,126" fill="none" stroke="#7c4dff" stroke-width="2" stroke-dasharray="6 6" opacity="0.55" />
+                  <circle class="signal-pulse" r="4.5" fill="#38bdf8">
+                    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 322,222 Q 420,90 610,126" />
+                  </circle>
+                </g>
+              </svg>
+
+              <!-- Floating Layered 3D Callout Chips (Matched to Exact Sensor Positions!) -->
+              <div class="callout-chip chip-lcd">
+                <span class="chip-dot dot-green"></span>
+                <span>LCD 16×2 Display</span>
+              </div>
+              <div class="callout-chip chip-ldr">
+                <span class="chip-dot dot-amber"></span>
+                <span>LDR (Kamar 1) · <b id="chipLdr">Siang</b></span>
+              </div>
+              <div class="callout-chip chip-dht" id="chipDhtWrap">
+                <span class="chip-dot dot-cyan"></span>
+                <span>DHT (Dapur) · <b id="chipTemp">26.4°C</b></span>
+              </div>
+              <div class="callout-chip chip-esp">
+                <span class="chip-dot dot-purple"></span>
+                <span>ESP32 → Blynk IoT</span>
+              </div>
+              <div class="callout-chip chip-buzzer">
+                <span class="chip-dot dot-red"></span>
+                <span>Buzzer &amp; RGB · Garasi</span>
+              </div>
+            </div>
+
+            <!-- Interactive Hint Footer inside Visual Frame -->
+            <div class="stage-caption">
+              <span>Simulasi Cutaway Interaktif · Tap ruangan atau panel untuk uji lampu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Info & Live Blynk IoT Telemetry Column -->
+        <div class="smartnest-info-col">
+          <div class="section-eyebrow">
+            <span class="eyebrow-num">01</span>
+            <span>PROTOTYPE INTERNET OF THINGS</span>
+          </div>
+          <h2 class="section-title">SmartNest</h2>
+          <p class="section-lead">
+            Miniatur rumah pintar berbasis <strong>ESP32</strong> yang menyatukan kontrol pencahayaan, sensor suhu <strong>DHT</strong>, sensor cahaya <strong>LDR</strong>, serta notifikasi <strong>Buzzer &amp; LCD</strong> langsung dari web <strong>Blynk IoT</strong>.
+          </p>
+
+          <!-- Live Telemetry Metrics -->
+          <div class="telemetry-grid">
+            <div class="metric-card glass-card" id="dhtMetricCard">
+              <div class="metric-head">
+                <span class="metric-label">Suhu Dapur (R. Makan)</span>
+                <span class="metric-tag tag-cyan" id="dhtTag">DHT</span>
+              </div>
+              <div class="metric-value">
+                <span id="valTemp">26.4°C</span>
+                <span class="metric-sub" id="valHum">58% RH</span>
+              </div>
+            </div>
+
+            <button class="metric-card glass-card metric-interactive" type="button" id="btnToggleDayNight" title="Tap untuk uji transisi Siang / Malam (LDR Kamar 1)">
+              <div class="metric-head">
+                <span class="metric-label">Cahaya (Kamar 1)</span>
+                <span class="metric-tag tag-amber">LDR · TAP</span>
+              </div>
+              <div class="metric-value">
+                <span id="valLdrMode">Siang</span>
+                <span class="metric-sub" id="valLux">620 lx</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Simulated Live Blynk IoT Web Controller Card -->
+          <div class="blynk-panel glass-card">
+            <div class="blynk-header">
+              <div class="blynk-brand">
+                <span class="blynk-badge">B</span>
+                <div>
+                  <strong>Blynk IoT Controller</strong>
+                  <span>ESP32 · Online Sync</span>
+                </div>
+              </div>
+              <span class="blynk-status" id="buzzerStatusBadge">Buzzer Standby</span>
+            </div>
+
+            <div class="switch-grid">
+              <button class="iot-switch" type="button" data-toggle-room="kamar1">
+                <span>Kamar 1</span>
+                <span class="sw-track"><span class="sw-knob"></span></span>
+              </button>
+              <button class="iot-switch" type="button" data-toggle-room="kamar2">
+                <span>Kamar 2</span>
+                <span class="sw-track"><span class="sw-knob"></span></span>
+              </button>
+              <button class="iot-switch" type="button" data-toggle-room="makan">
+                <span>R. Makan</span>
+                <span class="sw-track"><span class="sw-knob"></span></span>
+              </button>
+              <button class="iot-switch" type="button" data-toggle-room="tamu">
+                <span>R. Tamu</span>
+                <span class="sw-track"><span class="sw-knob"></span></span>
+              </button>
+              <button class="iot-switch" type="button" data-toggle-room="garasi">
+                <span>Garasi</span>
+                <span class="sw-track"><span class="sw-knob"></span></span>
+              </button>
+              <button class="iot-switch switch-rgb" type="button" id="btnToggleRgb">
+                <span>RGB Garasi</span>
+                <span class="sw-track"><span class="sw-knob"></span></span>
+              </button>
+            </div>
+
+            <!-- Kitchen Temp Tolerance Slider + Doorbell/Alarm Buzzer Row -->
+            <div class="blynk-footer-controls">
+              <div class="temp-slider-box">
+                <div class="slider-head">
+                  <label for="tempThresholdSlider">Batas Suhu Dapur (Alarm Buzzer)</label>
+                  <strong id="valThreshold">32°C</strong>
+                </div>
+                <input type="range" id="tempThresholdSlider" min="24" max="40" step="1" value="32" />
+              </div>
+
+              <button class="iot-switch switch-buzzer" type="button" id="btnTriggerBuzzer" title="Bunyikan Bel / Buzzer Garasi">
+                <span>Bel Garasi</span>
+                <span class="sw-pill">RING</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SCENE 3: SAKUKU — CROSS-PLATFORM MOCKUP CHOREOGRAPHY
+    ======================================================= -->
+    <section class="scene scene-sakuku" data-scene="2" data-duration="15500">
+      <div class="sakuku-layout">
+
+        <!-- Left Info Column -->
+        <div class="sakuku-info-col">
+          <div class="section-eyebrow">
+            <span class="eyebrow-num">02</span>
+            <span>CROSS-PLATFORM APPLICATION</span>
+          </div>
+          <h2 class="section-title">
+            <span class="gradient-text">SakuKu</span>
+          </h2>
+          <p class="section-lead">
+            Aplikasi pengelola keuangan pribadi lintas platform dengan antarmuka modern yang intuitif—tersinkron mulus antara <strong>Web Desktop</strong> dan <strong>Ponsel</strong>.
+          </p>
+
+          <!-- Feature Beats Synced with Active Screen Transitions -->
+          <div class="feature-steps" id="sakukuSteps">
+            <button class="feature-step glass-card is-active" type="button" data-sakuku-beat="0">
+              <div class="step-idx">01</div>
+              <div class="step-text">
+                <strong>Dashboard Terpadu</strong>
+                <span>Ringkasan total saldo, dompet aktif &amp; arus kas bulanan dalam satu layar.</span>
+              </div>
+            </button>
+
+            <button class="feature-step glass-card" type="button" data-sakuku-beat="1">
+              <div class="step-idx">02</div>
+              <div class="step-text">
+                <strong>Catat &amp; Kelola Transaksi</strong>
+                <span>Input pengeluaran cepat di ponsel dan pencarian filter lengkap di desktop.</span>
+              </div>
+            </button>
+
+            <button class="feature-step glass-card" type="button" data-sakuku-beat="2">
+              <div class="step-idx">03</div>
+              <div class="step-text">
+                <strong>Analitik Visual Real-Time</strong>
+                <span>Grafik tren pemasukan-pengeluaran serta distribusi kategori otomatis.</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="platform-badges">
+            <span class="plat-pill">Web Desktop</span>
+            <span class="plat-pill">Mobile Responsive / PWA</span>
+            <span class="plat-pill">Intuitive UI/UX</span>
+          </div>
+        </div>
+
+        <!-- Right Visual Stage: Animated Laptop Close-Up + Floating Smartphone -->
+        <div class="sakuku-stage-col">
+          <div class="device-stage beat-0" id="deviceStage">
+
+            <!-- Soft Glow Halo Behind Devices -->
+            <div class="device-halo"></div>
+
+            <!-- LAPTOP / DESKTOP DISPLAY MOCKUP -->
+            <div class="laptop-rig">
+              <div class="laptop-lid">
+                <div class="laptop-camera"></div>
+                <div class="laptop-screen">
+                  <!-- Screen Slides (1010x640 viewport; Reports smoothly scrolls!) -->
+                  <div class="screen-slide is-active" data-slide="0">
+                    <img src="assets/sakuku/desktop-dashboard.png" alt="SakuKu Desktop Dashboard" />
+                  </div>
+                  <div class="screen-slide" data-slide="1">
+                    <img src="assets/sakuku/desktop-transactions.png" alt="SakuKu Desktop Transactions" />
+                  </div>
+                  <div class="screen-slide slide-tall" data-slide="2">
+                    <img src="assets/sakuku/desktop-reports.png" alt="SakuKu Desktop Financial Reports" />
+                  </div>
+                  <!-- Subtle Animated Glass Reflection -->
+                  <div class="screen-sheen"></div>
+                  <!-- Soft Interactive Cursor Simulation -->
+                  <div class="sim-cursor" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="laptop-base">
+                <div class="laptop-notch"></div>
+              </div>
+              <div class="laptop-shadow"></div>
+            </div>
+
+            <!-- FLOATING SMARTPHONE MOCKUP -->
+            <div class="phone-rig">
+              <div class="phone-body">
+                <div class="phone-island"></div>
+                <div class="phone-screen">
+                  <div class="screen-slide is-active" data-slide="0">
+                    <img src="assets/sakuku/mobile-dashboard.png" alt="SakuKu Mobile Dashboard" />
+                  </div>
+                  <div class="screen-slide" data-slide="1">
+                    <img src="assets/sakuku/mobile-input.png" alt="SakuKu Mobile Tambah Pengeluaran" />
+                  </div>
+                  <div class="screen-slide" data-slide="2">
+                    <img src="assets/sakuku/mobile-reports.png" alt="SakuKu Mobile Financial Reports" />
+                  </div>
+                  <!-- Subtle Tap Ripple Simulation -->
+                  <div class="sim-tap" aria-hidden="true"></div>
+                </div>
+                <div class="phone-homebar"></div>
+              </div>
+              <div class="phone-shadow"></div>
+            </div>
+
+            <!-- Floating Sync Pill Connecting Desktop & Mobile -->
+            <div class="sync-badge glass-card">
+              <span class="sync-dot"></span>
+              <span id="syncCaption">Cross-Platform Sync · Dashboard</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SCENE 4: CLOSING QUOTE / OUTRO (NO PLACEHOLDER QR/LINKS)
+    ======================================================= -->
+    <section class="scene scene-outro" data-scene="3" data-duration="8000">
+      <div class="outro-wrap">
+        <div class="outro-card glass-card">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote class="outro-quote">
+            Teknologi terbaik lahir dari ide sederhana yang dirancang dengan empati dan dieksekusi dengan presisi.
+          </blockquote>
+          <p class="outro-cta">
+            Mari mampir ke stand kami — coba langsung prototype <strong>SmartNest</strong> &amp; eksplorasi <strong>SakuKu</strong>.
+          </p>
+
+          <div class="outro-divider"></div>
+
+          <div class="outro-brand-lockup">
+            <span class="outro-major">REKAYASA PERANGKAT LUNAK</span>
+            <span class="outro-sub">Inovasi Tanpa Henti, Solusi Masa Kini</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Bottom Scene Navigation & Auto-Loop Progress Bar -->
+  <nav class="bottom-nav" aria-label="Navigasi Slide Showcase">
+    <button class="nav-pill is-active" type="button" data-nav="0">
+      <span class="nav-label">01 · Identitas</span>
+      <span class="nav-track"><span class="nav-fill"></span></span>
+    </button>
+    <button class="nav-pill" type="button" data-nav="1">
+      <span class="nav-label">02 · SmartNest</span>
+      <span class="nav-track"><span class="nav-fill"></span></span>
+    </button>
+    <button class="nav-pill" type="button" data-nav="2">
+      <span class="nav-label">03 · SakuKu</span>
+      <span class="nav-track"><span class="nav-fill"></span></span>
+    </button>
+    <button class="nav-pill" type="button" data-nav="3">
+      <span class="nav-label">04 · Penutup</span>
+      <span class="nav-track"><span class="nav-fill"></span></span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

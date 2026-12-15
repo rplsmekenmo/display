@@ -1,0 +1,1837 @@
+/* ==========================================================================
+   RPL EXHIBITION SHOWCASE — LIGHT GLASSMORPHISM & 4K FLUID DESIGN SYSTEM
+   Target: 16:9 Displays (Laptop 1080p up to 100" 4K Hisense Smart Board)
+   ========================================================================== */
+
+:root {
+  --bg-base: #fbfcff;
+  --ink-primary: #141232;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  /* SakuKu-Harmonized Purple -> Blue/Cyan Palette */
+  --violet: #7c4dff;
+  --indigo: #5b7cfa;
+  --cyan: #38bdf8;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+
+  --brand-gradient: linear-gradient(135deg, #7c4dff 0%, #5b7cfa 52%, #38bdf8 100%);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.94);
+  --glass-stroke-soft: rgba(124, 77, 255, 0.12);
+  --glass-shadow:
+    0 20px 50px -14px rgba(79, 70, 229, 0.11),
+    0 4px 16px -4px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fluid proportional root font size: 16px at 1920x1080, 32px at 3840x2160 (4K) */
+html {
+  font-size: clamp(10.5px, min(0.84vw, 1.5vh), 34px);
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  position: relative;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   AMBIENT WHITE + BLUE/PURPLE AURORA BACKGROUND
+   ========================================================================== */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f5f7ff 65%, #eef2ff 100%);
+  pointer-events: none;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(7.5rem);
+  will-change: transform;
+  opacity: 0.72;
+}
+
+.orb-1 {
+  width: 52rem;
+  height: 52rem;
+  top: -16rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.24) 0%, rgba(124, 77, 255, 0) 70%);
+  animation: orbDrift1 22s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 56rem;
+  height: 56rem;
+  bottom: -20rem;
+  right: -10rem;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(56, 189, 248, 0) 70%);
+  animation: orbDrift2 26s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 40rem;
+  height: 40rem;
+  top: 26%;
+  left: 44%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(56, 189, 248, 0.08) 45%, rgba(255, 255, 255, 0) 72%);
+  animation: orbDrift3 19s ease-in-out infinite alternate;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.032) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 35%, transparent 100%);
+}
+
+@keyframes orbDrift1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(5rem, 4rem, 0) scale(1.08); }
+}
+
+@keyframes orbDrift2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-5rem, -3.5rem, 0) scale(1.06); }
+}
+
+@keyframes orbDrift3 {
+  0% { transform: translate3d(-3rem, 2rem, 0) scale(0.95); }
+  100% { transform: translate3d(4rem, -2.5rem, 0) scale(1.1); }
+}
+
+/* ==========================================================================
+   SHARED GLASSMORPHISM PRIMITIVES
+   ========================================================================== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   TOP HUD BAR
+   ========================================================================== */
+.top-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 3.2rem;
+  pointer-events: none;
+}
+
+.hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.12);
+  pointer-events: auto;
+}
+
+.brand-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.14);
+}
+
+.brand-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--ink-primary);
+}
+
+.hud-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: auto;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  transition: transform 0.25s var(--ease-expo), background 0.25s ease;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.96);
+  transform: translateY(-1px);
+  color: var(--violet);
+}
+
+.live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  animation: livePulse 2.4s ease-out infinite;
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* ==========================================================================
+   MAIN STAGE & SCENE TRANSITION ENGINE
+   ========================================================================== */
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 3.5rem 5.8rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 1.5rem, 0) scale(0.985);
+  transition:
+    opacity 0.85s var(--ease-expo),
+    transform 0.95s var(--ease-expo),
+    visibility 0.85s;
+  pointer-events: none;
+}
+
+.scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.scene.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -1.2rem, 0) scale(1.01);
+}
+
+/* Staggered entry helper */
+.scene .anim-up {
+  opacity: 0;
+  transform: translateY(1.4rem);
+  transition: opacity 0.85s var(--ease-expo) var(--d, 0s), transform 0.95s var(--ease-expo) var(--d, 0s);
+}
+
+.scene.is-active .anim-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SCENE 1: IDENTITAS JURUSAN
+   ========================================================================== */
+.identity-wrap {
+  width: 100%;
+  max-width: 78rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(124, 77, 255, 0.16);
+  box-shadow: 0 12px 32px -10px rgba(124, 77, 255, 0.16);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--violet);
+  margin-bottom: 2rem;
+}
+
+.badge-spark {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+}
+
+.identity-title {
+  font-size: 6.4rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink-primary);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-line {
+  display: block;
+}
+
+.identity-tagline {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  letter-spacing: -0.01em;
+  margin-bottom: 3.4rem;
+}
+
+.identity-highlights {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.highlight-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.85rem;
+  border-radius: 1.5rem;
+  text-align: left;
+  min-width: 24rem;
+  transition: transform 0.35s var(--ease-expo), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 77, 255, 0.35);
+  box-shadow: 0 24px 55px -15px rgba(124, 77, 255, 0.2);
+}
+
+.hl-icon {
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.hl-icon svg {
+  width: 1.85rem;
+  height: 1.85rem;
+}
+
+.hl-iot {
+  background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+  box-shadow: 0 12px 24px -6px rgba(56, 189, 248, 0.45);
+}
+
+.hl-app {
+  background: linear-gradient(135deg, #7c4dff 0%, #38bdf8 100%);
+  box-shadow: 0 12px 24px -6px rgba(124, 77, 255, 0.42);
+}
+
+.hl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hl-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--violet);
+}
+
+.hl-body strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.hl-desc {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.hl-divider {
+  width: 1px;
+  height: 3.2rem;
+  background: linear-gradient(180deg, transparent, rgba(124, 77, 255, 0.25), transparent);
+}
+
+/* ==========================================================================
+   SHARED SECTION TYPOGRAPHY (SCENES 2 & 3)
+   ========================================================================== */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--violet);
+  margin-bottom: 0.7rem;
+}
+
+.eyebrow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.section-title {
+  font-size: 3.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--ink-primary);
+  margin-bottom: 0.9rem;
+}
+
+.section-lead {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin-bottom: 1.65rem;
+}
+
+.section-lead strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SCENE 2: SMARTNEST — SEMI-3D ISOMETRIC CUTAWAY SHOWCASE
+   ========================================================================== */
+.smartnest-layout {
+  width: 100%;
+  max-width: 108rem;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.48fr 1fr;
+  gap: 2.8rem;
+  align-items: center;
+}
+
+.smartnest-stage-col {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.house-scene-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  max-height: 100%;
+  border-radius: 2.2rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 255, 0.72) 100%);
+}
+
+/* Smooth Dual-Layer Day <-> Night Sky (GPU Opacity Crossfade, Zero Snap!) */
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky-day {
+  background:
+    radial-gradient(circle at 72% 18%, rgba(254, 240, 138, 0.42) 0%, rgba(254, 240, 138, 0) 36%),
+    linear-gradient(180deg, #dbeeff 0%, #edf6ff 48%, #f8fbff 100%);
+}
+
+.sky-night {
+  opacity: 0;
+  background:
+    radial-gradient(circle at 72% 18%, rgba(199, 210, 254, 0.24) 0%, rgba(99, 102, 241, 0.08) 38%, transparent 65%),
+    linear-gradient(180deg, #131842 0%, #222663 46%, #393b85 78%, #4d4e9b 100%);
+  transition: opacity 2.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+.house-scene-frame.is-dusk .sky-night {
+  opacity: 1;
+}
+
+/* Twinkling Starfield inside Night Layer */
+.sky-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition: opacity 2.2s ease 0.35s, transform 2.4s var(--ease-expo) 0.2s;
+}
+
+.house-scene-frame.is-dusk .sky-stars {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sky-stars .star {
+  fill: #f8fafc;
+  animation: starTwinkle 3.6s ease-in-out infinite;
+}
+
+.sky-stars .sparkle {
+  fill: #fef9c3;
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.sky-stars .s2, .sky-stars .s7, .sky-stars .s12 { animation-delay: 0.7s; }
+.sky-stars .s3, .sky-stars .s8, .sky-stars .s13 { animation-delay: 1.4s; }
+.sky-stars .s4, .sky-stars .s9, .sky-stars .sp2 { animation-delay: 2.1s; }
+.sky-stars .s5, .sky-stars .s10, .sky-stars .s14 { animation-delay: 0.35s; }
+.sky-stars .s6, .sky-stars .s11, .sky-stars .sp3 { animation-delay: 1.85s; }
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.28; }
+}
+
+/* Sun & Crescent Moon Arc Choreography */
+.celestial-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.celestial-sun,
+.celestial-moon {
+  position: absolute;
+  top: 12%;
+  right: 26%;
+  width: 4.1rem;
+  height: 4.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 2.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 2.1s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+/* Daytime Sun visible by default, sets gracefully downward at night */
+.celestial-sun {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+}
+
+.house-scene-frame.is-dusk .celestial-sun {
+  opacity: 0;
+  transform: translate3d(3.2rem, 6.2rem, 0) scale(0.62) rotate(35deg);
+}
+
+.sun-svg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  animation: sunSlowSpin 32s linear infinite;
+}
+
+.sun-halo-outer {
+  position: absolute;
+  width: 8.6rem;
+  height: 8.6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.34) 0%, rgba(253, 224, 71, 0) 70%);
+  animation: haloBreath 4.5s ease-in-out infinite alternate;
+}
+
+.sun-halo-inner {
+  position: absolute;
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.52) 0%, rgba(251, 191, 36, 0) 72%);
+}
+
+@keyframes sunSlowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes haloBreath {
+  0% { transform: scale(0.92); opacity: 0.78; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Nighttime Crescent Moon rises smoothly in an arc */
+.celestial-moon {
+  opacity: 0;
+  transform: translate3d(-2.8rem, 5.8rem, 0) scale(0.62) rotate(-22deg);
+}
+
+.house-scene-frame.is-dusk .celestial-moon {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+}
+
+.moon-svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 12px rgba(254, 243, 199, 0.55));
+}
+
+.moon-halo {
+  position: absolute;
+  width: 7.4rem;
+  height: 7.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 231, 255, 0.36) 0%, rgba(129, 140, 248, 0.14) 45%, transparent 72%);
+  animation: haloBreath 5.2s ease-in-out infinite alternate;
+}
+
+/* Subtle Night Ambient Contrast on Unlit Rooms & Caption */
+.house-scene-frame .smartnest-svg {
+  transition: filter 2.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.house-scene-frame.is-dusk .smartnest-svg {
+  filter: brightness(0.88) contrast(1.04);
+}
+
+.house-scene-frame.is-dusk .stage-caption {
+  background: rgba(15, 23, 42, 0.58);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e2e8f0;
+}
+
+/* Gentle, Non-Aggressive Semi-3D Tilt Rig */
+.house-3d-rig {
+  position: relative;
+  z-index: 3;
+  width: 90%;
+  height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: houseGentleTilt 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes houseGentleTilt {
+  0% {
+    transform: rotateX(3.2deg) rotateY(-5.2deg) translateY(0.15rem);
+  }
+  50% {
+    transform: rotateX(1.6deg) rotateY(0.4deg) translateY(-0.3rem);
+  }
+  100% {
+    transform: rotateX(3.5deg) rotateY(5.2deg) translateY(0.1rem);
+  }
+}
+
+.smartnest-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Interactive Room Lights */
+.room-group {
+  cursor: pointer;
+}
+
+.room-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  fill: #475569;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.room-light .lamp-cone {
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.room-light .lamp-bulb {
+  fill: #cbd5e1;
+  filter: none;
+  transition: fill 0.45s ease;
+}
+
+.room-group.is-lit .room-light .lamp-cone {
+  opacity: 1;
+}
+
+.room-group.is-lit .room-light .lamp-bulb {
+  fill: #fef08a;
+  filter: url(#lampGlowFilter);
+}
+
+/* DHT & LDR Live Data-Capture Sensing Ring Animation */
+.sensor-pulse-node .sense-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sensor-pulse-node.is-sensing .sense-ring {
+  animation: sensorCaptureWave 1.8s ease-out infinite;
+}
+
+.iot-sensor-dht.is-overheat .dht-ring {
+  stroke: #ef4444;
+  animation: sensorCaptureWave 0.95s ease-out infinite;
+}
+
+.iot-sensor-dht.is-overheat .dht-grid {
+  fill: #f87171;
+}
+
+@keyframes sensorCaptureWave {
+  0% { transform: scale(0.4); opacity: 0.95; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* 2 RGB Party Lights Flanking Main Garage Lamp */
+.garage-rgb-lights .rgb-cone {
+  opacity: 0;
+  transition: opacity 0.85s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.garage-rgb-lights .rgb-bulb {
+  fill: #cbd5e1;
+  transition: fill 0.45s ease;
+}
+
+.garage-rgb-lights.is-on .rgb-cone {
+  opacity: 0.78;
+  animation: rgbPartyShift 6s linear infinite;
+}
+
+.garage-rgb-lights.is-on .rgb-cone-right {
+  animation-delay: -3.25s;
+}
+
+.garage-rgb-lights.is-on .rgb-bulb-left {
+  fill: #c084fc;
+  filter: url(#lampGlowFilter);
+  animation: rgbPartyShift 6.5s linear infinite;
+}
+
+.garage-rgb-lights.is-on .rgb-bulb-right {
+  fill: #38bdf8;
+  filter: url(#lampGlowFilter);
+  animation: rgbPartyShift 6.5s linear -3.25s infinite;
+}
+
+@keyframes rgbPartyShift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* DHT LED gentle blink */
+.dht-led {
+  animation: dhtBlink 2.2s ease-in-out infinite;
+}
+
+@keyframes dhtBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Buzzer Sound Wave Animation */
+.buzzer-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.buzzer-module.is-ringing .buzzer-ring.ring-1 {
+  animation: buzzerWave 1.15s ease-out infinite;
+}
+
+.buzzer-module.is-ringing .buzzer-ring.ring-2 {
+  animation: buzzerWave 1.15s ease-out 0.35s infinite;
+}
+
+.buzzer-module.is-ringing .buzzer-led {
+  fill: #f97316;
+  filter: url(#lampGlowFilter);
+}
+
+@keyframes buzzerWave {
+  0% { transform: scale(0.45); opacity: 0.9; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+/* Layered 3D Callout Chips Floating in Front of House */
+.callout-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 26px -8px rgba(49, 46, 129, 0.16);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  transform: translateZ(28px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.callout-chip b {
+  color: var(--violet);
+  font-weight: 800;
+}
+
+.chip-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+}
+.dot-green { background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+.dot-cyan { background: #0ea5e9; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2); }
+.dot-amber { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+.dot-purple { background: #7c4dff; box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.2); }
+.dot-red { background: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22); }
+
+.chip-lcd { top: 7%; left: 4%; }
+.chip-ldr { top: 5.5%; left: 32%; }
+.chip-dht { bottom: 11.5%; left: 3.5%; }
+.chip-esp { top: 7.5%; right: 4%; }
+.chip-buzzer { top: 31%; right: 4%; }
+
+.callout-chip.is-alert {
+  border-color: rgba(239, 68, 68, 0.55);
+  box-shadow: 0 12px 26px -8px rgba(239, 68, 68, 0.35);
+}
+
+.callout-chip.is-alert b {
+  color: #dc2626;
+}
+
+.stage-caption {
+  position: absolute;
+  z-index: 5;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: background 2s ease, color 2s ease, border-color 2s ease;
+}
+
+/* Right Column: Telemetry & Blynk IoT Controller */
+.smartnest-info-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.metric-card {
+  padding: 1.1rem 1.25rem;
+  border-radius: 1.3rem;
+  text-align: left;
+  width: 100%;
+}
+
+.metric-interactive {
+  transition: transform 0.28s var(--ease-expo), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.metric-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 16px 36px -12px rgba(245, 158, 11, 0.22);
+}
+
+.metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.metric-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.tag-cyan { background: rgba(56, 189, 248, 0.16); color: #0284c7; }
+.tag-amber { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+.tag-danger { background: rgba(239, 68, 68, 0.16); color: #dc2626; }
+
+.metric-card.is-overheat {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 16px 36px -12px rgba(239, 68, 68, 0.22);
+}
+
+.metric-card.is-overheat .metric-value > span:first-child {
+  color: #dc2626;
+}
+
+.metric-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.metric-value > span:first-child {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.metric-sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* Blynk Panel */
+.blynk-panel {
+  padding: 1.25rem 1.35rem;
+  border-radius: 1.5rem;
+}
+
+.blynk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.blynk-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.blynk-badge {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px -5px rgba(16, 185, 129, 0.45);
+}
+
+.blynk-brand strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.blynk-brand > div span {
+  font-size: 0.76rem;
+  color: #059669;
+  font-weight: 600;
+}
+
+.blynk-status {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--violet);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.blynk-status.is-alert {
+  background: rgba(239, 68, 68, 0.14);
+  color: #dc2626;
+}
+
+.switch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.iot-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.95rem;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid rgba(203, 213, 225, 0.55);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  transition: all 0.3s var(--ease-expo);
+}
+
+.iot-switch:hover {
+  border-color: rgba(124, 77, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.iot-switch.is-on {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(124, 77, 255, 0.32);
+  color: var(--ink-primary);
+  box-shadow: 0 8px 20px -8px rgba(124, 77, 255, 0.25);
+}
+
+.sw-track {
+  width: 2.35rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: #cbd5e1;
+  position: relative;
+  transition: background 0.35s ease;
+  flex-shrink: 0;
+}
+
+.sw-knob {
+  position: absolute;
+  top: 0.16rem;
+  left: 0.18rem;
+  width: 0.98rem;
+  height: 0.98rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.18);
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.iot-switch.is-on .sw-track {
+  background: var(--brand-gradient);
+}
+
+.iot-switch.is-on .sw-knob {
+  transform: translateX(1.02rem);
+}
+
+.switch-rgb.is-on .sw-track {
+  background: linear-gradient(90deg, #ec4899 0%, #8b5cf6 50%, #38bdf8 100%);
+}
+
+/* Kitchen Temp Tolerance Slider + Bel Garasi Controls */
+.blynk-footer-controls {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  align-items: center;
+}
+
+.temp-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.52rem 0.8rem;
+  border-radius: 0.9rem;
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(203, 213, 225, 0.55);
+}
+
+.slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.slider-head label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.slider-head strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--violet);
+}
+
+.temp-slider-box input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 0.36rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #7c4dff 60%, #ef4444 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.temp-slider-box input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.02rem;
+  height: 1.02rem;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid var(--violet);
+  box-shadow: 0 2px 8px rgba(124, 77, 255, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.temp-slider-box input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.sw-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(124, 77, 255, 0.12);
+  color: var(--violet);
+}
+
+.switch-buzzer {
+  height: 100%;
+}
+
+.switch-buzzer.is-ringing {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #dc2626;
+}
+
+.switch-buzzer.is-ringing .sw-pill {
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SCENE 3: SAKUKU — CROSS-PLATFORM MOCKUP CHOREOGRAPHY
+   ========================================================================== */
+.sakuku-layout {
+  width: 100%;
+  max-width: 110rem;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 0.88fr 1.42fr;
+  gap: 2.6rem;
+  align-items: center;
+}
+
+.sakuku-info-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.feature-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 1.25rem;
+  text-align: left;
+  opacity: 0.65;
+  transform: translateX(0);
+  transition: all 0.45s var(--ease-expo);
+}
+
+.feature-step:hover {
+  opacity: 0.9;
+}
+
+.feature-step.is-active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(124, 77, 255, 0.34);
+  transform: translateX(0.45rem);
+  box-shadow: 0 18px 40px -14px rgba(124, 77, 255, 0.22);
+}
+
+.step-idx {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.72rem;
+  background: rgba(124, 77, 255, 0.1);
+  color: var(--violet);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.4s ease;
+}
+
+.feature-step.is-active .step-idx {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -5px rgba(124, 77, 255, 0.45);
+}
+
+.step-text strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 0.2rem;
+}
+
+.step-text span {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.platform-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.plat-pill {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(124, 77, 255, 0.16);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* Right Stage: Laptop Close-Up + Floating Smartphone */
+.sakuku-stage-col {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-stage {
+  position: relative;
+  width: 100%;
+  height: 44rem;
+  max-height: 100%;
+  perspective: 1800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-halo {
+  position: absolute;
+  width: 44rem;
+  height: 30rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.22) 0%, rgba(56, 189, 248, 0.18) 48%, transparent 72%);
+  filter: blur(3.5rem);
+  pointer-events: none;
+}
+
+/* LAPTOP MOCKUP — Sized generously & crisp native 4K rasterization (no scale > 1 blur!) */
+.laptop-rig {
+  position: relative;
+  width: 51.5rem;
+  transition: transform 1.25s var(--ease-expo);
+  z-index: 2;
+}
+
+.laptop-lid {
+  position: relative;
+  width: 100%;
+  padding: 0.95rem 0.95rem 1.05rem;
+  border-radius: 1.55rem 1.55rem 0.55rem 0.55rem;
+  background: linear-gradient(155deg, #1e2438 0%, #0f172a 100%);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 34px 70px -20px rgba(30, 27, 75, 0.35),
+    0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+.laptop-camera {
+  position: absolute;
+  top: 0.42rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: #334155;
+  box-shadow: inset 0 0 0 1px #475569;
+}
+
+/* Exact 1010x640 (16:10) desktop screenshot aspect ratio */
+.laptop-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1010 / 640;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background: #f8f9ff;
+}
+
+.laptop-base {
+  position: relative;
+  width: 112%;
+  height: 1.15rem;
+  margin-left: -6%;
+  border-radius: 0.15rem 0.15rem 1.1rem 1.1rem;
+  background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 58%, #94a3b8 100%);
+  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.32);
+}
+
+.laptop-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6.5rem;
+  height: 0.32rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: #94a3b8;
+}
+
+.laptop-shadow {
+  position: absolute;
+  bottom: -1.8rem;
+  left: 4%;
+  right: 4%;
+  height: 2rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(49, 46, 129, 0.22) 0%, transparent 72%);
+  filter: blur(8px);
+}
+
+/* SMARTPHONE FLOATING MOCKUP — Crisp Retina 4K rendering */
+.phone-rig {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 1.6rem;
+  width: 15.4rem;
+  z-index: 6;
+  transition: transform 1.25s var(--ease-expo);
+}
+
+.phone-body {
+  position: relative;
+  width: 100%;
+  padding: 0.92rem 0.56rem 0.62rem;
+  border-radius: 2.35rem;
+  background: linear-gradient(155deg, #252b42 0%, #0f172a 100%);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 34px 65px -16px rgba(49, 46, 129, 0.38),
+    0 8px 20px -6px rgba(124, 77, 255, 0.22);
+  animation: phoneLevitate 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes phoneLevitate {
+  0% { transform: translate3d(0, 0, 0) rotateZ(-0.6deg); }
+  100% { transform: translate3d(0, -0.85rem, 0) rotateZ(0.8deg); }
+}
+
+.phone-island {
+  position: absolute;
+  top: 0.36rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3.1rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: #334155;
+  z-index: 8;
+}
+
+/* Exact 374x844 cropped mobile aspect ratio */
+.phone-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 374 / 844;
+  border-radius: 1.85rem;
+  overflow: hidden;
+  background: #f8f9ff;
+}
+
+.phone-homebar {
+  position: absolute;
+  bottom: 0.92rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4.5rem;
+  height: 0.24rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.28);
+  z-index: 8;
+}
+
+.phone-shadow {
+  position: absolute;
+  bottom: -2rem;
+  left: 12%;
+  right: 12%;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(79, 70, 229, 0.28) 0%, transparent 72%);
+  filter: blur(7px);
+  animation: phoneShadowBreath 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes phoneShadowBreath {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(0.88); opacity: 0.58; }
+}
+
+/* Screen Slides Crossfade (zero transform: scale so text stays razor-sharp at 4K) */
+.screen-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.72s var(--ease-smooth), transform 0.85s var(--ease-expo);
+  pointer-events: none;
+}
+
+.screen-slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  z-index: 2;
+}
+
+.screen-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Special handling for desktop-reports.png (1010x875 taller aspect ratio):
+   Fit full width and smoothly scroll vertically from top line chart to bottom donut chart! */
+.screen-slide.slide-tall img {
+  height: auto;
+  min-height: 100%;
+  object-fit: unset;
+  transform: translateY(0%);
+}
+
+.screen-slide.slide-tall.is-active img {
+  animation: reportsGentleScroll 5s ease-in-out infinite alternate;
+}
+
+@keyframes reportsGentleScroll {
+  0%, 18% { transform: translateY(0%); }
+  82%, 100% { transform: translateY(-26.8%); }
+}
+
+/* Subtle glass sheen & interactive pointer hints */
+.screen-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 36%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sim-cursor {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: rgba(124, 77, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(124, 77, 255, 0.4);
+  z-index: 6;
+  pointer-events: none;
+  animation: cursorGlide 9s ease-in-out infinite;
+}
+
+@keyframes cursorGlide {
+  0%, 100% { top: 34%; left: 46%; transform: scale(1); }
+  25% { top: 54%; left: 32%; transform: scale(0.92); }
+  50% { top: 24%; left: 74%; transform: scale(1); }
+  75% { top: 64%; left: 62%; transform: scale(0.94); }
+}
+
+.sim-tap {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-left: -1.1rem;
+  border-radius: 50%;
+  border: 2px solid rgba(124, 77, 255, 0.7);
+  background: rgba(56, 189, 248, 0.18);
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  animation: tapPulse 4.6s ease-out infinite;
+}
+
+@keyframes tapPulse {
+  0%, 60% { transform: scale(0.35); opacity: 0; }
+  72% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* 3 CAMERA CHOREOGRAPHY BEATS — Ultra-crisp subtle angles (never scale > 1.0 to avoid GPU blur!) */
+/* Beat 0: Balanced Hero Cross-Platform Overview */
+.device-stage.beat-0 .laptop-rig {
+  transform: translate3d(-4.2rem, -0.4rem, 0) rotateY(3.2deg) rotateX(1.2deg) scale(0.95);
+}
+.device-stage.beat-0 .phone-rig {
+  transform: translate3d(0, 0, 28px) rotateY(-4deg) rotateX(1deg) scale(0.96);
+}
+
+/* Beat 1: Crisp Close-Up on Desktop Transactions + Phone Input Spotlight (Native 1:1 Scale!) */
+.device-stage.beat-1 .laptop-rig {
+  transform: translate3d(-2.2rem, -0.9rem, 20px) rotateY(1.2deg) rotateX(0.6deg) scale(1);
+}
+.device-stage.beat-1 .phone-rig {
+  transform: translate3d(-0.6rem, -0.6rem, 42px) rotateY(-2.2deg) rotateX(0.5deg) scale(1);
+}
+
+/* Beat 2: Analytics Showcase (Smooth Scroll on Reports + Crisp Donut Chart) */
+.device-stage.beat-2 .laptop-rig {
+  transform: translate3d(-4.4rem, -0.3rem, 10px) rotateY(3.5deg) rotateX(1deg) scale(0.97);
+}
+.device-stage.beat-2 .phone-rig {
+  transform: translate3d(0.2rem, -0.9rem, 36px) rotateY(-4.5deg) rotateX(1deg) scale(0.99);
+}
+
+/* Floating Sync Pill */
+.sync-badge {
+  position: absolute;
+  top: 0.35rem;
+  left: 1.6rem;
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.sync-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  animation: livePulse 2.2s ease-out infinite;
+}
+
+/* ==========================================================================
+   SCENE 4: CLOSING QUOTE / OUTRO
+   ========================================================================== */
+.outro-wrap {
+  width: 100%;
+  max-width: 68rem;
+  display: flex;
+  justify-content: center;
+}
+
+.outro-card {
+  width: 100%;
+  padding: 4.4rem 5rem;
+  border-radius: 2.6rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.outro-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+}
+
+.quote-mark {
+  font-size: 5.5rem;
+  line-height: 0.55;
+  font-weight: 800;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1.4rem;
+}
+
+.outro-quote {
+  font-size: 2.55rem;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin-bottom: 1.7rem;
+}
+
+.outro-cta {
+  font-size: 1.25rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.outro-cta strong {
+  color: var(--violet);
+  font-weight: 800;
+}
+
+.outro-divider {
+  width: 6rem;
+  height: 2px;
+  margin: 2.6rem auto 2.1rem;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  opacity: 0.45;
+}
+
+.outro-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.outro-major {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--ink-primary);
+}
+
+.outro-sub {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   BOTTOM SCENE PROGRESS & NAVIGATION BAR
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 40px -12px rgba(79, 70, 229, 0.14);
+}
+
+.nav-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.32rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  min-width: 9.2rem;
+  transition: background 0.3s ease;
+}
+
+.nav-pill:hover {
+  background: rgba(124, 77, 255, 0.06);
+}
+
+.nav-pill.is-active {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px -4px rgba(124, 77, 255, 0.18);
+}
+
+.nav-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+  transition: color 0.3s ease;
+}
+
+.nav-pill.is-active .nav-label {
+  color: var(--ink-primary);
+}
+
+.nav-track {
+  width: 100%;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+}
+
+.nav-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  will-change: width;
+}
+
+/* ==========================================================================
+   RESPONSIVE FALLBACK FOR NON-16:9 / SMALLER SCREENS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .smartnest-layout,
+  .sakuku-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .identity-highlights {
+    flex-direction: column;
+  }
+  .hl-divider {
+    display: none;
+  }
+}
