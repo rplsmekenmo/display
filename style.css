@@ -22,9 +22,8 @@
   --glass-border: rgba(255, 255, 255, 0.94);
   --glass-stroke-soft: rgba(124, 77, 255, 0.12);
   --glass-shadow:
-    0 20px 50px -14px rgba(79, 70, 229, 0.11),
-    0 4px 16px -4px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 12px 28px -10px rgba(79, 70, 229, 0.12),
+    0 2px 8px -2px rgba(15, 23, 42, 0.04);
 
   --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
@@ -65,76 +64,28 @@ button {
 }
 
 /* ==========================================================================
-   AMBIENT WHITE + BLUE/PURPLE AURORA BACKGROUND
+   STATIC AMBIENT WHITE + BLUE/PURPLE BACKGROUND (4K Android GPU-Friendly)
    ========================================================================== */
 .ambient-canvas {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f5f7ff 65%, #eef2ff 100%);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(124, 77, 255, 0.14) 0%, rgba(124, 77, 255, 0) 42%),
+    radial-gradient(circle at 88% 88%, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 46%),
+    radial-gradient(circle at 52% 45%, rgba(99, 102, 241, 0.07) 0%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(180deg, #ffffff 0%, #f5f7ff 65%, #eef2ff 100%);
   pointer-events: none;
-}
-
-/* Soft Multi-Stop Radial Orbs (Zero runtime filter:blur overhead!) */
-.aurora-orb {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-  opacity: 0.88;
-}
-
-.orb-1 {
-  width: 64rem;
-  height: 64rem;
-  top: -22rem;
-  left: -14rem;
-  background: radial-gradient(circle, rgba(124, 77, 255, 0.2) 0%, rgba(124, 77, 255, 0.08) 38%, rgba(124, 77, 255, 0) 70%);
-  animation: orbDrift1 24s ease-in-out infinite alternate;
-}
-
-.orb-2 {
-  width: 68rem;
-  height: 68rem;
-  bottom: -24rem;
-  right: -14rem;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.09) 40%, rgba(56, 189, 248, 0) 70%);
-  animation: orbDrift2 28s ease-in-out infinite alternate;
-}
-
-.orb-3 {
-  width: 48rem;
-  height: 48rem;
-  top: 24%;
-  left: 42%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.13) 0%, rgba(56, 189, 248, 0.06) 44%, rgba(255, 255, 255, 0) 72%);
-  animation: orbDrift3 22s ease-in-out infinite alternate;
 }
 
 .ambient-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(99, 102, 241, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.032) 1px, transparent 1px);
+    linear-gradient(rgba(99, 102, 241, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.028) 1px, transparent 1px);
   background-size: 4rem 4rem;
-  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 35%, transparent 100%);
-}
-
-@keyframes orbDrift1 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(5rem, 4rem, 0) scale(1.08); }
-}
-
-@keyframes orbDrift2 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-5rem, -3.5rem, 0) scale(1.06); }
-}
-
-@keyframes orbDrift3 {
-  0% { transform: translate3d(-3rem, 2rem, 0) scale(0.95); }
-  100% { transform: translate3d(4rem, -2.5rem, 0) scale(1.1); }
 }
 
 /* ==========================================================================
@@ -175,11 +126,9 @@ button {
   gap: 0.65rem;
   padding: 0.45rem 1.1rem 0.45rem 0.55rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.12);
   pointer-events: auto;
 }
 
@@ -211,11 +160,9 @@ button {
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.1);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.1);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -333,24 +280,29 @@ button {
   padding: 5.5rem 3.5rem 5.8rem;
   opacity: 0;
   visibility: hidden;
-  transform: translate3d(0, 1.5rem, 0) scale(0.985);
+  transform: translate3d(0, 1.2rem, 0);
   transition:
-    opacity 0.85s var(--ease-expo),
-    transform 0.95s var(--ease-expo),
-    visibility 0.85s;
+    opacity 0.65s var(--ease-expo),
+    transform 0.75s var(--ease-expo),
+    visibility 0.65s;
   pointer-events: none;
+}
+
+/* Freeze all animations in hidden scenes to save 4K Android GPU/CPU */
+.scene:not(.is-active) * {
+  animation-play-state: paused !important;
 }
 
 .scene.is-active {
   opacity: 1;
   visibility: visible;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 
 .scene.is-leaving {
   opacity: 0;
-  transform: translate3d(0, -1.2rem, 0) scale(1.01);
+  transform: translate3d(0, -1rem, 0);
 }
 
 /* Staggered entry helper */
@@ -656,7 +608,13 @@ button {
 
 .sky-stars .star {
   fill: #f8fafc;
-  animation: starTwinkle 3.6s ease-in-out infinite;
+  animation: starTwinkle 4s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.house-scene-frame.is-dusk .sky-stars .star,
+.house-scene-frame.is-dusk .sky-stars .sparkle {
+  animation-play-state: running;
 }
 
 .sky-stars .sparkle {
@@ -715,7 +673,6 @@ button {
   height: 100%;
   position: relative;
   z-index: 2;
-  animation: sunSlowSpin 32s linear infinite;
 }
 
 .sun-halo-outer {
@@ -765,22 +722,14 @@ button {
   background: radial-gradient(circle, rgba(224, 231, 255, 0.36) 0%, rgba(129, 140, 248, 0.14) 45%, transparent 72%);
 }
 
-/* Subtle Night Ambient Contrast on Unlit Rooms & Caption */
-.house-scene-frame .smartnest-svg {
-  transition: filter 2.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.house-scene-frame.is-dusk .smartnest-svg {
-  filter: brightness(0.88) contrast(1.04);
-}
-
+/* Nighttime Sky Handles Mood Without Expensive SVG Filter Repaint */
 .house-scene-frame.is-dusk .stage-caption {
-  background: rgba(15, 23, 42, 0.58);
+  background: rgba(15, 23, 42, 0.72);
   border-color: rgba(255, 255, 255, 0.22);
   color: #e2e8f0;
 }
 
-/* Gentle, Lightweight Semi-3D Tilt Rig */
+/* Gentle, Lightweight Float Rig (Zero 3D perspective resampling on 4K SVG!) */
 .house-3d-rig {
   position: relative;
   z-index: 3;
@@ -789,16 +738,15 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: houseGentleTilt 14s ease-in-out infinite alternate;
-  will-change: transform;
+  animation: houseGentleTilt 10s ease-in-out infinite alternate;
 }
 
 @keyframes houseGentleTilt {
   0% {
-    transform: rotateY(-3.2deg) translateY(0.15rem);
+    transform: translate3d(0, 0.2rem, 0);
   }
   100% {
-    transform: rotateY(3.2deg) translateY(-0.2rem);
+    transform: translate3d(0, -0.25rem, 0);
   }
 }
 
@@ -868,7 +816,7 @@ button {
   100% { transform: scale(2.4); opacity: 0; }
 }
 
-/* 2 RGB Party Lights Flanking Main Garage Lamp */
+/* 2 RGB Party Lights Flanking Main Garage Lamp (Lightweight opacity pulse, zero filter:hue-rotate) */
 .garage-rgb-lights .rgb-cone {
   opacity: 0;
   transition: opacity 0.85s var(--ease-smooth);
@@ -882,28 +830,24 @@ button {
 
 .garage-rgb-lights.is-on .rgb-cone {
   opacity: 0.78;
-  animation: rgbPartyShift 6s linear infinite;
+  animation: rgbGentlePulse 3.6s ease-in-out infinite alternate;
 }
 
 .garage-rgb-lights.is-on .rgb-cone-right {
-  animation-delay: -3.25s;
+  animation-delay: -1.8s;
 }
 
 .garage-rgb-lights.is-on .rgb-bulb-left {
-  fill: #c084fc;
-  filter: url(#lampGlowFilter);
-  animation: rgbPartyShift 6.5s linear infinite;
+  fill: #d946ef;
 }
 
 .garage-rgb-lights.is-on .rgb-bulb-right {
-  fill: #38bdf8;
-  filter: url(#lampGlowFilter);
-  animation: rgbPartyShift 6.5s linear -3.25s infinite;
+  fill: #06b6d4;
 }
 
-@keyframes rgbPartyShift {
-  0% { filter: hue-rotate(0deg); }
-  100% { filter: hue-rotate(360deg); }
+@keyframes rgbGentlePulse {
+  0% { opacity: 0.58; }
+  100% { opacity: 0.88; }
 }
 
 /* DHT LED gentle blink */
@@ -1455,9 +1399,7 @@ button {
   border-radius: 1.55rem 1.55rem 0.55rem 0.55rem;
   background: linear-gradient(155deg, #1e2438 0%, #0f172a 100%);
   border: 2px solid rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 34px 70px -20px rgba(30, 27, 75, 0.35),
-    0 0 0 1px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 20px 40px -16px rgba(30, 27, 75, 0.3);
 }
 
 .laptop-camera {
@@ -1531,15 +1473,13 @@ button {
   border-radius: 2.35rem;
   background: linear-gradient(155deg, #252b42 0%, #0f172a 100%);
   border: 2px solid rgba(255, 255, 255, 0.5);
-  box-shadow:
-    0 34px 65px -16px rgba(49, 46, 129, 0.38),
-    0 8px 20px -6px rgba(124, 77, 255, 0.22);
+  box-shadow: 0 20px 38px -14px rgba(49, 46, 129, 0.34);
   animation: phoneLevitate 6.5s ease-in-out infinite alternate;
 }
 
 @keyframes phoneLevitate {
-  0% { transform: translate3d(0, 0, 0) rotateZ(-0.6deg); }
-  100% { transform: translate3d(0, -0.85rem, 0) rotateZ(0.8deg); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -0.65rem, 0); }
 }
 
 .phone-island {
@@ -1906,11 +1846,9 @@ button {
   gap: 0.7rem;
   padding: 0.55rem 0.75rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 16px 40px -12px rgba(79, 70, 229, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 26px -10px rgba(79, 70, 229, 0.14);
 }
 
 .nav-pill {
@@ -1955,11 +1893,12 @@ button {
 
 .nav-fill {
   display: block;
-  width: 0%;
+  width: 100%;
   height: 100%;
   border-radius: 999px;
   background: var(--brand-gradient);
-  will-change: width;
+  transform-origin: left center;
+  transform: scaleX(0);
 }
 
 /* ==========================================================================

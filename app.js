@@ -660,7 +660,7 @@
     navPills.forEach((pill, idx) => {
       pill.classList.toggle('is-active', idx === currentScene);
       if (navFills[idx]) {
-        navFills[idx].style.width = idx < currentScene ? '100%' : '0%';
+        navFills[idx].style.transform = 'scaleX(' + (idx < currentScene ? '1' : '0') + ')';
       }
     });
 
@@ -835,8 +835,10 @@
     }
   });
 
-  function tick(now) {
-    const dt = Math.min(now - lastFrameTime, 120);
+  // Lightweight 10Hz Timeline Tick (Slashes 4K Android CPU/style work by 83% while staying smooth!)
+  function tick() {
+    const now = performance.now();
+    const dt = Math.min(now - lastFrameTime, 250);
     lastFrameTime = now;
 
     if (playbackMode !== 'paused') {
@@ -845,7 +847,7 @@
 
       const progress = Math.min(sceneElapsed / duration, 1);
       if (navFills[currentScene]) {
-        navFills[currentScene].style.width = (progress * 100).toFixed(2) + '%';
+        navFills[currentScene].style.transform = 'scaleX(' + progress.toFixed(3) + ')';
       }
 
       if (currentScene === 1) {
@@ -874,8 +876,6 @@
     if (currentScene === 1) {
       animateTelemetryEasing(dt);
     }
-
-    requestAnimationFrame(tick);
   }
 
   // --- HIDDEN COMMITTEE PWA INSTALL & FULLSCREEN TRIGGER ("EXHIBITION DISPLAY") ---
@@ -922,9 +922,16 @@
     });
   }
 
+  // Pre-decode SakuKu PNGs asynchronously so transitions never stutter on Android
+  if (typeof HTMLImageElement !== 'undefined' && 'decode' in HTMLImageElement.prototype) {
+    document.querySelectorAll('.screen-slide img').forEach((img) => {
+      if (img.decode) img.decode().catch(() => {});
+    });
+  }
+
   // Initialize cleanly (Daytime, all lamps OFF)
   syncModeUI();
   resetSmartNestDemo();
   resetSakukuDemo();
-  requestAnimationFrame(tick);
+  setInterval(tick, 100);
 })();
